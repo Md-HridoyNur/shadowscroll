@@ -138,6 +138,28 @@ const SERIES = {
       { n: 5, from: 121, to: 150, name: 'Season 5 \u2014 Nobody Owns Breath' },
     ],
   },
+  'cursed-monarch': {
+    id: 'cursed-monarch',
+    theme: 'cursed',
+    title: 'CURSED MONARCH',
+    subtitle: 'The Hero Who Came Back Wrong',
+    tagline: '\u201cThey erased his name from history. He came back to write every nameless name on the wall.\u201d',
+    synopsis: "Noa was the weakest porter in the hero party \u2014 and the hidden vessel Captain Dain planned to sacrifice. Betrayed, erased from history, and buried nameless, he wakes 300 years later reborn into the betrayer's own descendant family, memories intact, with Curse King Vharok sealed inside him. Every curse power costs a memory. Every shadow he raises returns at full strength, with its name. From 10 shadows to 10,000, Noa will build an army of the forgotten \u2014 and make history say their names.",
+    cover: 'assets/covers/cursed-monarch.webp',
+    total: 126,
+    titles: () => CURSED_TITLES,
+    heights: () => ({}),
+    progressKey: 'cursed-progress',
+    lastKey: 'cursed-last-episode',
+    resumeKey: 'cursed-resume',
+    badges: ['Rebirth', 'Shadow Army', 'Curse King', 'Betrayal', 'Domain', 'Names Restored'],
+    seasons: [
+      { n: 1, from: 1, to: 30, name: 'Season 1 \u2014 Reborn Porter' },
+      { n: 2, from: 31, to: 61, name: 'Season 2 \u2014 New Party' },
+      { n: 3, from: 62, to: 93, name: 'Season 3 \u2014 Nameless War' },
+      { n: 4, from: 94, to: 126, name: 'Season 4 \u2014 Cursed Monarch' },
+    ],
+  },
 };
 
 let currentSeries = null;
@@ -388,6 +410,76 @@ const ARTWORK = {
     { "src": "assets/artwork/last-breath-reaper/06-demo-chapter1.webp", "label": "Demo \u2014 Chapter 1" },
     { "src": "assets/artwork/last-breath-reaper/07-demo-bankai-domain.webp", "label": "Demo \u2014 Bankai & Domain" },
     { "src": "assets/artwork/last-breath-reaper/08-demo-final-merge.webp", "label": "Demo \u2014 Final Merge" }
+  ],
+  "cursed-monarch": [
+      {
+          "src": "assets/artwork/cursed-monarch/00-main-cover.webp",
+          "label": "Main Cover"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/01-art-style-and-main-character-noa.webp",
+          "label": "Noa — Main Character"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/02-female-leads-elise-kira.webp",
+          "label": "Elise & Kira"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/03-new-party-lucan-borin-sylvara.webp",
+          "label": "New Party — Lucan, Borin, Sylvara"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/04-family-dainhart.webp",
+          "label": "House Dainhart"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/05-old-party-dain-mira-brom-vael.webp",
+          "label": "Old Party — Dain, Mira, Brom, Vael"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/06-enemies-vharok-demon-kings-church.webp",
+          "label": "Enemies — Vharok & the Church"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/07-shadow-generals-army.webp",
+          "label": "Shadow Generals & Army"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/08-adult-female-cast.webp",
+          "label": "Adult Female Cast"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/09-scene-people-academy-church-town.webp",
+          "label": "Scene People — Academy, Church, Town"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/10-environment-places.webp",
+          "label": "Environment & Places"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/11-themed-text-boxes-system-ui.webp",
+          "label": "Themed Text Boxes & System UI"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/12-shadow-soldiers-army-expanded.webp",
+          "label": "Shadow Army Expanded"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/13-demo-panel-ch1-porter-death.webp",
+          "label": "Demo — Chapter 1 Porter Death"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/14-demo-panel-domain-vs-kira.webp",
+          "label": "Demo — Domain vs Kira"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/15-demo-panel-finale-10000.webp",
+          "label": "Demo — Finale 10,000"
+      },
+      {
+          "src": "assets/artwork/cursed-monarch/16-demo-panel-full-dialogue.webp",
+          "label": "Demo — Full Dialogue"
+      }
   ]
 };
 
