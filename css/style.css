@@ -184,5 +184,9 @@ body.theme-sanctuary{--bg:#07110d;--bg2:#0b1a13;--card:#0e2118;--line:#1f4d38;--
 body.theme-sanctuary .btn{color:#04140b}
 body.theme-sanctuary .btn.secondary{color:var(--gold2)}
 body.theme-sanctuary .readBadge{color:#04140b}
+body.theme-breath{--bg:#0a0814;--bg2:#120e24;--card:#171231;--line:#3a2a5e;--gold:#e5484d;--gold2:#d7deff;--text:#f2f0ff;--muted:#a9a3c7;background:radial-gradient(1200px 600px at 50% -100px,#241447 0,var(--bg) 55%)}
+body.theme-breath .btn{color:#fff5f5}
+body.theme-breath .btn.secondary{color:var(--gold2)}
+body.theme-breath .readBadge{color:#fff5f5}
 /* Graceful placeholder until the user uploads image folders */
 img.imgMissing{background:linear-gradient(160deg,#14141c,#0a0a10);color:#8a8a99;font-size:13px;min-height:120px;object-fit:contain}

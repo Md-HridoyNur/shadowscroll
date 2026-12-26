@@ -115,6 +115,29 @@ const SERIES = {
       { n: 4, from: 98, to: 132, name: 'Season 4 \u2014 Elysium' },
     ],
   },
+  'last-breath-reaper': {
+    id: 'last-breath-reaper',
+    theme: 'breath',
+    title: 'LAST BREATH REAPER',
+    subtitle: 'Nobody owns another person\'s breath',
+    tagline: '\u201cEvery soul leaves one last breath. He can hear them all \u2014 and each mercy costs his own.\u201d',
+    synopsis: "Rio Vanitas hears the last breath of every dying soul. His mother sold hers to save him, his heart stopped, and Yoru \u2014 a Demon God sealed in his chest \u2014 breathes for him now, counting down from 10,000 breaths on his wrist. Four forbidden blades chose him: Moon, Blood, Curse and God. With Captain Serina and the demon Akane at his side, Rio cuts demons and curses alike \u2014 purify, destroy, or save \u2014 while the Breath King hunts the boy who refuses to let anyone own another person's breath.",
+    cover: 'assets/covers/last-breath-reaper.webp',
+    total: 150,
+    titles: () => BREATH_TITLES,
+    heights: () => ({}),
+    progressKey: 'breath-progress',
+    lastKey: 'breath-last-episode',
+    resumeKey: 'breath-resume',
+    badges: ['Soul Blades', 'Breath Forms', 'Domains', 'Demons & Curses', 'Mercy Cost', 'Dark Fantasy'],
+    seasons: [
+      { n: 1, from: 1, to: 30, name: 'Season 1 \u2014 The Boy Who Heard His Mother' },
+      { n: 2, from: 31, to: 60, name: 'Season 2 \u2014 Blood Oath and Betrayal' },
+      { n: 3, from: 61, to: 90, name: 'Season 3 \u2014 All Blades Mastered, All Prices Paid' },
+      { n: 4, from: 91, to: 120, name: 'Season 4 \u2014 Breathless War' },
+      { n: 5, from: 121, to: 150, name: 'Season 5 \u2014 Nobody Owns Breath' },
+    ],
+  },
 };
 
 let currentSeries = null;
@@ -354,6 +377,17 @@ const ARTWORK = {
     { "src": "assets/artwork/the-last-sanctuary/06-serin-verdant.webp", "label": "Serin \u2014 Verdant" },
     { "src": "assets/artwork/the-last-sanctuary/07-demo-chapter1.webp", "label": "Demo \u2014 Chapter 1" },
     { "src": "assets/artwork/the-last-sanctuary/08-demo-fight.webp", "label": "Demo \u2014 Fight" }
+  ],
+  "last-breath-reaper": [
+    { "src": "assets/artwork/last-breath-reaper/00-main-cover.webp", "label": "Main Cover" },
+    { "src": "assets/artwork/last-breath-reaper/01-main-cast.webp", "label": "Main Cast" },
+    { "src": "assets/artwork/last-breath-reaper/02-adult-female.webp", "label": "Adult Female" },
+    { "src": "assets/artwork/last-breath-reaper/03-environment-domains.webp", "label": "Environment & Domains" },
+    { "src": "assets/artwork/last-breath-reaper/04-four-forbidden-blades.webp", "label": "Four Forbidden Blades" },
+    { "src": "assets/artwork/last-breath-reaper/05-eclipse-god-blade.webp", "label": "Eclipse God Blade" },
+    { "src": "assets/artwork/last-breath-reaper/06-demo-chapter1.webp", "label": "Demo \u2014 Chapter 1" },
+    { "src": "assets/artwork/last-breath-reaper/07-demo-bankai-domain.webp", "label": "Demo \u2014 Bankai & Domain" },
+    { "src": "assets/artwork/last-breath-reaper/08-demo-final-merge.webp", "label": "Demo \u2014 Final Merge" }
   ]
 };
 

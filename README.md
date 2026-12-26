@@ -14,35 +14,41 @@ that resumes exactly where you stopped — per series, down to the page.
 
 <table>
   <tr>
-    <td align="center" width="20%">
+    <td align="center" width="16%">
       <img src="assets/covers/arcane-ascension.webp" alt="ARCANE ASCENSION cover" width="180"><br>
       <strong>ARCANE ASCENSION</strong><br>
       <em>Heir of the Fallen God</em><br>
       85 episodes · 5 seasons
     </td>
-    <td align="center" width="20%">
+    <td align="center" width="16%">
       <img src="assets/covers/dont-report-that-bug.webp" alt="DON'T REPORT THAT BUG! cover" width="180"><br>
       <strong>DON'T REPORT THAT BUG!</strong><br>
       <em>STR 1 forever. Hotfix the world.</em><br>
       120 episodes · 5 seasons
     </td>
-    <td align="center" width="20%">
+    <td align="center" width="16%">
       <img src="assets/covers/oriba.webp" alt="ORIBA cover" width="180"><br>
       <strong>ORIBA</strong><br>
       <em>Severed Edge, Iron Fist</em><br>
       120 episodes · 5 seasons
     </td>
-    <td align="center" width="20%">
+    <td align="center" width="16%">
       <img src="assets/covers/ash-of-the-fallen-sovereign.webp" alt="ASH OF THE FALLEN SOVEREIGN cover" width="180"><br>
       <strong>ASH OF THE FALLEN SOVEREIGN</strong><br>
       <em>Baron to Emperor, no System.</em><br>
       120 episodes · 5 seasons
     </td>
-    <td align="center" width="20%">
+    <td align="center" width="16%">
       <img src="assets/covers/the-last-sanctuary.webp" alt="THE LAST SANCTUARY cover" width="180"><br>
       <strong>THE LAST SANCTUARY</strong><br>
       <em>Every door opened is a home.</em><br>
       132 episodes · 4 seasons
+    </td>
+    <td align="center" width="16%">
+      <img src="assets/covers/last-breath-reaper.webp" alt="LAST BREATH REAPER cover" width="180"><br>
+      <strong>LAST BREATH REAPER</strong><br>
+      <em>Nobody owns another person's breath.</em><br>
+      150 episodes · 5 seasons
     </td>
   </tr>
 </table>
