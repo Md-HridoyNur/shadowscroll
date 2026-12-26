@@ -1,0 +1,15 @@
+# Never commit archives / print files — website uses page images only
+*.zip
+*.pdf
+*.7z
+*.rar
+# Production scratch
+contact.jpg
+raw/
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+# NOTE: .webp / .png page images ARE committed on purpose. Do not ignore them.
