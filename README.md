@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo/shadowscroll-lockup.webp" alt="SHADOWSCROLL" width="420">
+</p>
+
 # SHADOWSCROLL — Manhwa
 
 > **Every Shadow Has a Story.**
@@ -8,13 +12,43 @@ that resumes exactly where you stopped — per series, down to the page.
 
 ## Series
 
-| Series | Episodes | Seasons |
-|---|---|---|
-| ARCANE ASCENSION — Heir of the Fallen God | 85 | 5 |
-| DON'T REPORT THAT BUG! | 120 | 5 |
-| ORIBA — Severed Edge, Iron Fist | 120 | 5 |
-| ASH OF THE FALLEN SOVEREIGN | 120 | 5 |
-| THE LAST SANCTUARY | 132 | 4 |
+<table>
+  <tr>
+    <td align="center" width="20%">
+      <img src="assets/covers/arcane-ascension.webp" alt="ARCANE ASCENSION cover" width="180"><br>
+      <strong>ARCANE ASCENSION</strong><br>
+      <em>Heir of the Fallen God</em><br>
+      85 episodes · 5 seasons
+    </td>
+    <td align="center" width="20%">
+      <img src="assets/covers/dont-report-that-bug.webp" alt="DON'T REPORT THAT BUG! cover" width="180"><br>
+      <strong>DON'T REPORT THAT BUG!</strong><br>
+      <em>STR 1 forever. Hotfix the world.</em><br>
+      120 episodes · 5 seasons
+    </td>
+    <td align="center" width="20%">
+      <img src="assets/covers/oriba.webp" alt="ORIBA cover" width="180"><br>
+      <strong>ORIBA</strong><br>
+      <em>Severed Edge, Iron Fist</em><br>
+      120 episodes · 5 seasons
+    </td>
+    <td align="center" width="20%">
+      <img src="assets/covers/ash-of-the-fallen-sovereign.webp" alt="ASH OF THE FALLEN SOVEREIGN cover" width="180"><br>
+      <strong>ASH OF THE FALLEN SOVEREIGN</strong><br>
+      <em>Baron to Emperor, no System.</em><br>
+      120 episodes · 5 seasons
+    </td>
+    <td align="center" width="20%">
+      <img src="assets/covers/the-last-sanctuary.webp" alt="THE LAST SANCTUARY cover" width="180"><br>
+      <strong>THE LAST SANCTUARY</strong><br>
+      <em>Every door opened is a home.</em><br>
+      132 episodes · 4 seasons
+    </td>
+  </tr>
+</table>
+
+> Cover images live in `assets/covers/` — once uploaded there, they appear
+> above automatically, and the same files power the website library.
 
 ## How this repo is organised
 
