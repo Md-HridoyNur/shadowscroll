@@ -27,6 +27,7 @@ that resumes exactly where you stopped — per series, down to the page.
   <tr>
     <td align="center" width="25%"><img src="assets/covers/level-up-on-credit.webp" height="480"></td>
     <td align="center" width="25%"><img src="assets/covers/golden-flash.webp" height="480"></td>
+    <td align="center" width="25%"><img src="assets/covers/throw-the-spell-straight.webp" height="480"></td>
   </tr>
 </table>
 
