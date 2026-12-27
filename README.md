@@ -13,16 +13,16 @@ that resumes exactly where you stopped — per series, down to the page.
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="assets/covers/readme/arcane-ascension.webp" width="100%"></td>
-    <td align="center" width="25%"><img src="assets/covers/readme/dont-report-that-bug.webp" width="100%"></td>
-    <td align="center" width="25%"><img src="assets/covers/readme/oriba.webp" width="100%"></td>
-    <td align="center" width="25%"><img src="assets/covers/readme/ash-of-the-fallen-sovereign.webp" width="100%"></td>
+    <td align="center" width="25%"><img src="assets/covers/arcane-ascension.webp" height="480"></td>
+    <td align="center" width="25%"><img src="assets/covers/dont-report-that-bug.webp" height="480"></td>
+    <td align="center" width="25%"><img src="assets/covers/oriba.webp" height="480"></td>
+    <td align="center" width="25%"><img src="assets/covers/ash-of-the-fallen-sovereign.webp" height="480"></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><img src="assets/covers/readme/the-last-sanctuary.webp" width="100%"></td>
-    <td align="center" width="25%"><img src="assets/covers/readme/last-breath-reaper.webp" width="100%"></td>
-    <td align="center" width="25%"><img src="assets/covers/readme/cursed-monarch.webp" width="100%"></td>
-    <td align="center" width="25%"><img src="assets/covers/readme/the-last-monster-god.webp" width="100%"></td>
+    <td align="center" width="25%"><img src="assets/covers/the-last-sanctuary.webp" height="480"></td>
+    <td align="center" width="25%"><img src="assets/covers/last-breath-reaper.webp" height="480"></td>
+    <td align="center" width="25%"><img src="assets/covers/cursed-monarch.webp" height="480"></td>
+    <td align="center" width="25%"><img src="assets/covers/the-last-monster-god.webp" height="480"></td>
   </tr>
 </table>
 
