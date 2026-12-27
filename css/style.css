@@ -205,3 +205,8 @@ body.theme-credit{--bg:#100d08;--bg2:#1a150d;--card:#211a10;--line:#6b5426;--gol
 body.theme-credit .btn{color:#1d1405}
 body.theme-credit .btn.secondary{color:var(--gold2)}
 body.theme-credit .readBadge{color:#1d1405}
+
+body.theme-golden{--bg:#0b0a07;--bg2:#15120a;--card:#1c180e;--line:#6e5716;--gold:#f5c518;--gold2:#ffe9a3;--text:#fff8e1;--muted:#cbbd8a;background:radial-gradient(1200px 600px at 50% -100px,#3d2f08 0,var(--bg) 55%)}
+body.theme-golden .btn{color:#1a1402}
+body.theme-golden .btn.secondary{color:var(--gold2)}
+body.theme-golden .readBadge{color:#1a1402}

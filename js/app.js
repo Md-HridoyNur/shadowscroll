@@ -204,6 +204,20 @@ const SERIES = {
       { n: 4, from: 87, to: 117, name: 'Season 4 \u2014 The Final Debt' },
     ],
   },
+  'golden-flash': {
+    id: 'golden-flash', theme: 'golden', title: 'GOLDEN FLASH', subtitle: 'SSS-Rank Military Mall',
+    tagline: '\u201cThey called his awakening worthless. Then he bought a weapon from the future.\u201d',
+    synopsis: "Kang Min-Jae is a mocked F-Rank quartermaster whose Military Supply Mall sells tomorrow's arsenal \u2014 second-hand, battle-damaged, and paid for with other people's genuine astonishment. Every purchase needs crew, ammunition, fuel, maintenance, training and a licence, and every public reveal makes him a bigger target for PMCs, generals and the Void Beasts learning his silhouette. With Major Seo Yeon-hee, shield-bearer Park Do-hyun and engineer Han Ji-woo, Min-Jae builds an army that can actually be fed, fuelled and repaired \u2014 while the receipts hint the future that sold him its surplus may already be losing its war.",
+    cover: 'assets/covers/golden-flash.webp', total: 118, titles: () => GOLDEN_TITLES, heights: () => ({}),
+    progressKey: 'golden-progress', lastKey: 'golden-last-episode', resumeKey: 'golden-resume',
+    badges: ['Military Mall', 'Shock Points', 'Future Salvage', 'Logistics War', 'Procurement Comedy', 'Void Beasts'],
+    seasons: [
+      { n: 1, from: 1, to: 27, name: 'Season 1 \u2014 The Useless Awakening' },
+      { n: 2, from: 28, to: 56, name: 'Season 2 \u2014 First Military' },
+      { n: 3, from: 57, to: 86, name: 'Season 3 \u2014 Private Military War' },
+      { n: 4, from: 87, to: 118, name: 'Season 4 \u2014 Golden Flash' },
+    ],
+  },
 };
 
 let currentSeries = null;
@@ -544,6 +558,15 @@ const ARTWORK = {
     { "src": "assets/artwork/level-up-on-credit/06-demo-loan-shield.webp", "label": "Demo — The Loan Shield" },
     { "src": "assets/artwork/level-up-on-credit/07-demo-guild-bank.webp", "label": "Demo — Guild Bank" },
     { "src": "assets/artwork/level-up-on-credit/08-demo-fight.webp", "label": "Demo — Fight" }
+  ],
+  "golden-flash": [
+    { "src": "assets/artwork/golden-flash/00-main-cover.webp", "label": "Main Cover" },
+    { "src": "assets/artwork/golden-flash/01-main-cast.webp", "label": "Main Cast" },
+    { "src": "assets/artwork/golden-flash/02-adult-female.webp", "label": "Adult Female" },
+    { "src": "assets/artwork/golden-flash/03-family-rival-helper.webp", "label": "Family, Rival & Helper" },
+    { "src": "assets/artwork/golden-flash/04-environment.webp", "label": "Environment" },
+    { "src": "assets/artwork/golden-flash/05-demo-scene.webp", "label": "Demo Scene" },
+    { "src": "assets/artwork/golden-flash/06-demo-fight.webp", "label": "Demo Fight" }
   ]
 };
 
