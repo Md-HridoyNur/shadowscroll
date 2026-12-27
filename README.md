@@ -10,63 +10,22 @@ A dark manhwa library by **Md Hridoy Nur**: a clean library, an artwork
 gallery grouped by story, a vertical-scroll reader, and continue-reading
 that resumes exactly where you stopped — per series, down to the page.
 
-## Series
 
 <table>
   <tr>
-    <td align="center" width="12%">
-      <img src="assets/covers/arcane-ascension.webp" alt="ARCANE ASCENSION cover" width="180"><br>
-      <strong>ARCANE ASCENSION</strong><br>
-      <em>Heir of the Fallen God</em><br>
-      85 episodes · 5 seasons
-    </td>
-    <td align="center" width="12%">
-      <img src="assets/covers/dont-report-that-bug.webp" alt="DON'T REPORT THAT BUG! cover" width="180"><br>
-      <strong>DON'T REPORT THAT BUG!</strong><br>
-      <em>STR 1 forever. Hotfix the world.</em><br>
-      120 episodes · 5 seasons
-    </td>
-    <td align="center" width="12%">
-      <img src="assets/covers/oriba.webp" alt="ORIBA cover" width="180"><br>
-      <strong>ORIBA</strong><br>
-      <em>Severed Edge, Iron Fist</em><br>
-      120 episodes · 5 seasons
-    </td>
-    <td align="center" width="12%">
-      <img src="assets/covers/ash-of-the-fallen-sovereign.webp" alt="ASH OF THE FALLEN SOVEREIGN cover" width="180"><br>
-      <strong>ASH OF THE FALLEN SOVEREIGN</strong><br>
-      <em>Baron to Emperor, no System.</em><br>
-      120 episodes · 5 seasons
-    </td>
-    <td align="center" width="12%">
-      <img src="assets/covers/the-last-sanctuary.webp" alt="THE LAST SANCTUARY cover" width="180"><br>
-      <strong>THE LAST SANCTUARY</strong><br>
-      <em>Every door opened is a home.</em><br>
-      132 episodes · 4 seasons
-    </td>
-    <td align="center" width="12%">
-      <img src="assets/covers/last-breath-reaper.webp" alt="LAST BREATH REAPER cover" width="180"><br>
-      <strong>LAST BREATH REAPER</strong><br>
-      <em>Nobody owns another person's breath.</em><br>
-      150 episodes · 5 seasons
-    </td>
-    <td align="center" width="12%">
-      <img src="assets/covers/cursed-monarch.webp" alt="CURSED MONARCH cover" width="180"><br>
-      <strong>CURSED MONARCH</strong><br>
-      <em>The Hero Who Came Back Wrong.</em><br>
-      126 episodes · 4 seasons
-    </td>
-    <td align="center" width="12%">
-      <img src="assets/covers/the-last-monster-god.webp" alt="THE LAST MONSTER GOD cover" width="180"><br>
-      <strong>THE LAST MONSTER GOD</strong><br>
-      <em>He didn't inherit the throne. He buried it.</em><br>
-      121 episodes · 4 seasons
-    </td>
+    <td align="center" width="25%"><img src="assets/covers/arcane-ascension.webp" width="100%"></td>
+    <td align="center" width="25%"><img src="assets/covers/dont-report-that-bug.webp" width="100%"></td>
+    <td align="center" width="25%"><img src="assets/covers/oriba.webp" width="100%"></td>
+    <td align="center" width="25%"><img src="assets/covers/ash-of-the-fallen-sovereign.webp" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="assets/covers/the-last-sanctuary.webp" width="100%"></td>
+    <td align="center" width="25%"><img src="assets/covers/last-breath-reaper.webp" width="100%"></td>
+    <td align="center" width="25%"><img src="assets/covers/cursed-monarch.webp" width="100%"></td>
+    <td align="center" width="25%"><img src="assets/covers/the-last-monster-god.webp" width="100%"></td>
   </tr>
 </table>
 
-> Cover images live in `assets/covers/` — once uploaded there, they appear
-> above automatically, and the same files power the website library.
 
 ## How this repo is organised
 
