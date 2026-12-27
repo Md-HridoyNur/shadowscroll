@@ -182,6 +182,28 @@ const SERIES = {
       { n: 4, from: 91, to: 121, name: 'Season 4 \u2014 The Last Monster God' },
     ],
   },
+  'level-up-on-credit': {
+    id: 'level-up-on-credit',
+    theme: 'credit',
+    title: 'LEVEL UP ON CREDIT',
+    subtitle: 'Everyone gets a System. His gives loans.',
+    tagline: '\u201cS-Rank skill. Ten seconds. Payment due tomorrow.\u201d',
+    synopsis: "Ren is a broke delivery boy who awakens last \u2014 and his System does not reward him, it lends to him. Borrow any skill, even a legend's sword arm, for ten seconds; then Bibi, the tiny greedy loan-spirit, collects: monster cores, labour, secrets, kindnesses the Ledger cannot price. Default, and she repossesses something of yours \u2014 your strength, your voice, your sense of direction. With Vera Thorne, a top-ranked swordswoman terrible with money, and Grom, a giant tank who faints at blood, Ren climbs Towers that are really collection agencies \u2014 toward the oldest unpaid account in the world.",
+    cover: 'assets/covers/level-up-on-credit.webp',
+    total: 117,
+    titles: () => CREDIT_TITLES,
+    heights: () => ({}),
+    progressKey: 'credit-progress',
+    lastKey: 'credit-last-episode',
+    resumeKey: 'credit-resume',
+    badges: ['Loan System', 'Borrowed Skills', 'Tower Hunters', 'Debt Comedy', 'Found Family', 'Bibi'],
+    seasons: [
+      { n: 1, from: 1, to: 27, name: 'Season 1 \u2014 The First Loan' },
+      { n: 2, from: 28, to: 56, name: 'Season 2 \u2014 The Hunter Exam' },
+      { n: 3, from: 57, to: 86, name: 'Season 3 \u2014 The Collectors' },
+      { n: 4, from: 87, to: 117, name: 'Season 4 \u2014 The Final Debt' },
+    ],
+  },
 };
 
 let currentSeries = null;
@@ -511,6 +533,17 @@ const ARTWORK = {
     { "src": "assets/artwork/the-last-monster-god/04-environment.webp", "label": "Environment" },
     { "src": "assets/artwork/the-last-monster-god/05-demo-kneel.webp", "label": "Demo — The Kneeling" },
     { "src": "assets/artwork/the-last-monster-god/06-demo-fight.webp", "label": "Demo — Fight" }
+  ],
+  "level-up-on-credit": [
+    { "src": "assets/artwork/level-up-on-credit/00-main-cover.webp", "label": "Main Cover" },
+    { "src": "assets/artwork/level-up-on-credit/01-main-cast.webp", "label": "Main Cast" },
+    { "src": "assets/artwork/level-up-on-credit/02-adult-female.webp", "label": "Adult Female" },
+    { "src": "assets/artwork/level-up-on-credit/03-family-rival-helper.webp", "label": "Family, Rival & Helper" },
+    { "src": "assets/artwork/level-up-on-credit/04-scene-people-foes.webp", "label": "Scene People & Foes" },
+    { "src": "assets/artwork/level-up-on-credit/05-environment.webp", "label": "Environment" },
+    { "src": "assets/artwork/level-up-on-credit/06-demo-loan-shield.webp", "label": "Demo — The Loan Shield" },
+    { "src": "assets/artwork/level-up-on-credit/07-demo-guild-bank.webp", "label": "Demo — Guild Bank" },
+    { "src": "assets/artwork/level-up-on-credit/08-demo-fight.webp", "label": "Demo — Fight" }
   ]
 };
 
