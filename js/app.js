@@ -218,6 +218,20 @@ const SERIES = {
       { n: 4, from: 87, to: 118, name: 'Season 4 \u2014 Golden Flash' },
     ],
   },
+  'throw-the-spell-straight': {
+    id: 'throw-the-spell-straight', theme: 'spell', title: 'THROW THE SPELL STRAIGHT', subtitle: 'My Sword Is Hungry!',
+    tagline: '\u201cThrow it straight. My sword is hungry.\u201d',
+    synopsis: "In Vespera, knights hate magic and mages despise swords. Rian Kell, a debt-ridden battlefield scavenger, finds a cracked sword core that can eat a spell only if he cuts it perfectly along its glowing seam \u2014 at least 80% precision, or the meal explodes. With Chomp, the tiny forge-imp food critic living in the blade, buff-cannon scholar Isolde Vance deliberately shooting her own partner, and shield-bearer Garrick Stone carrying spare swords like umbrellas, every enemy mage becomes both a threat and lunch \u2014 while two monopolies that erased the Spellblades decide he must be erased too.",
+    cover: 'assets/covers/throw-the-spell-straight.webp', total: 124, titles: () => SPELL_TITLES, heights: () => ({}),
+    progressKey: 'spell-progress', lastKey: 'spell-last-episode', resumeKey: 'spell-resume',
+    badges: ['Spell-Eating Sword', 'Forge System', 'Tactical Comedy', 'Found Family', 'Chomp', 'War Fantasy'],
+    seasons: [
+      { n: 1, from: 1, to: 29, name: 'Season 1 \u2014 Ash-Border and the Broken Garrison' },
+      { n: 2, from: 30, to: 60, name: 'Season 2 \u2014 Ruby Valley and the Mercenary City' },
+      { n: 3, from: 61, to: 92, name: 'Season 3 \u2014 Dragon-Bone Wastes and the Anti-Magic Golem' },
+      { n: 4, from: 93, to: 124, name: 'Season 4 \u2014 High Astral Citadel and the Eclipse Forge' },
+    ],
+  },
 };
 
 let currentSeries = null;
@@ -567,6 +581,15 @@ const ARTWORK = {
     { "src": "assets/artwork/golden-flash/04-environment.webp", "label": "Environment" },
     { "src": "assets/artwork/golden-flash/05-demo-scene.webp", "label": "Demo Scene" },
     { "src": "assets/artwork/golden-flash/06-demo-fight.webp", "label": "Demo Fight" }
+  ],
+  "throw-the-spell-straight": [
+    { "src": "assets/artwork/throw-the-spell-straight/00-main-cover.webp", "label": "Main Cover" },
+    { "src": "assets/artwork/throw-the-spell-straight/01-main-cast.webp", "label": "Main Cast" },
+    { "src": "assets/artwork/throw-the-spell-straight/02-family-rival-helper.webp", "label": "Family, Rival & Helper" },
+    { "src": "assets/artwork/throw-the-spell-straight/03-adult-female.webp", "label": "Adult Female" },
+    { "src": "assets/artwork/throw-the-spell-straight/04-environment.webp", "label": "Environment" },
+    { "src": "assets/artwork/throw-the-spell-straight/05-demo-scene.webp", "label": "Demo Scene" },
+    { "src": "assets/artwork/throw-the-spell-straight/06-demo-fight.webp", "label": "Demo Fight" }
   ]
 };
 
