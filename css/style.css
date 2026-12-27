@@ -195,3 +195,8 @@ body.theme-cursed{--bg:#0d0716;--bg2:#160b28;--card:#1c1033;--line:#4b2a7a;--gol
 body.theme-cursed .btn{color:#fff}
 body.theme-cursed .btn.secondary{color:var(--gold2)}
 body.theme-cursed .readBadge{color:#fff}
+
+body.theme-monster{--bg:#0e0c08;--bg2:#17130c;--card:#1e1910;--line:#57451f;--gold:#d4a437;--gold2:#f3e2b3;--text:#f7f1e0;--muted:#c2b28d;background:radial-gradient(1200px 600px at 50% -100px,#33270f 0,var(--bg) 55%)}
+body.theme-monster .btn{color:#1a1206}
+body.theme-monster .btn.secondary{color:var(--gold2)}
+body.theme-monster .readBadge{color:#1a1206}

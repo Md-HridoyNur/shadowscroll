@@ -160,6 +160,28 @@ const SERIES = {
       { n: 4, from: 94, to: 126, name: 'Season 4 \u2014 Cursed Monarch' },
     ],
   },
+  'the-last-monster-god': {
+    id: 'the-last-monster-god',
+    theme: 'monster',
+    title: 'THE LAST MONSTER GOD',
+    subtitle: 'He didn\'t inherit the throne. He buried it.',
+    tagline: '\u201cThe monsters kneel. The gods are afraid. He just wanted lunch.\u201d',
+    synopsis: "Cael Veyron is a markless, lazy, food-greedy low-rank hunter everyone calls useless \u2014 until an ancient monster stops a battle, kneels in the mud, and calls him Your Majesty. Monsters kneel to what he is, then argue about what he owes: kneeling is recognition, not obedience. No System, no levels \u2014 only memory, debt, and a seal thinning inside his soul, while seven eyes watch from above the clouds and Mochi, a baby dragon who claims to be an ancient destroyer, keeps growing. The throne is not waiting for Cael. The throne is hunting him.",
+    cover: 'assets/covers/the-last-monster-god.webp',
+    total: 121,
+    titles: () => MONSTER_TITLES,
+    heights: () => ({}),
+    progressKey: 'monster-progress',
+    lastKey: 'monster-last-episode',
+    resumeKey: 'monster-resume',
+    badges: ['Dark Fantasy', 'Monster Nations', 'No System', 'Kneeling Law', 'Found Family', 'Comedy'],
+    seasons: [
+      { n: 1, from: 1, to: 29, name: 'Season 1 \u2014 The Boy Who Wasn\'t Supposed to Exist' },
+      { n: 2, from: 30, to: 59, name: 'Season 2 \u2014 The Forgotten Kingdom' },
+      { n: 3, from: 60, to: 90, name: 'Season 3 \u2014 The Monster Continent' },
+      { n: 4, from: 91, to: 121, name: 'Season 4 \u2014 The Last Monster God' },
+    ],
+  },
 };
 
 let currentSeries = null;
@@ -480,6 +502,15 @@ const ARTWORK = {
           "src": "assets/artwork/cursed-monarch/16-demo-panel-full-dialogue.webp",
           "label": "Demo — Full Dialogue"
       }
+  ],
+  "the-last-monster-god": [
+    { "src": "assets/artwork/the-last-monster-god/00-main-cover.webp", "label": "Main Cover" },
+    { "src": "assets/artwork/the-last-monster-god/01-main-cast.webp", "label": "Main Cast" },
+    { "src": "assets/artwork/the-last-monster-god/02-adult-female.webp", "label": "Adult Female" },
+    { "src": "assets/artwork/the-last-monster-god/03-family-rival-helper.webp", "label": "Family, Rival & Helper" },
+    { "src": "assets/artwork/the-last-monster-god/04-environment.webp", "label": "Environment" },
+    { "src": "assets/artwork/the-last-monster-god/05-demo-kneel.webp", "label": "Demo — The Kneeling" },
+    { "src": "assets/artwork/the-last-monster-god/06-demo-fight.webp", "label": "Demo — Fight" }
   ]
 };
 
