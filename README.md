@@ -28,6 +28,10 @@ that resumes exactly where you stopped — per series, down to the page.
     <td align="center" width="25%"><img src="assets/covers/level-up-on-credit.webp" height="480"></td>
     <td align="center" width="25%"><img src="assets/covers/golden-flash.webp" height="480"></td>
     <td align="center" width="25%"><img src="assets/covers/throw-the-spell-straight.webp" height="480"></td>
+    <td align="center" width="25%"><img src="assets/covers/please-fight-me-fairly-god.webp" height="480"></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="assets/covers/the-sky-is-an-ocean.webp" height="480"></td>
   </tr>
 </table>
 

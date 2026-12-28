@@ -246,6 +246,20 @@ const SERIES = {
       { n: 4, from: 91, to: 120, name: 'Season 4 \u2014 God at Level One' },
     ],
   },
+  'the-sky-is-an-ocean': {
+    id: 'the-sky-is-an-ocean', theme: 'sky', title: 'THE SKY IS AN OCEAN', subtitle: 'Fishing for Dragons',
+    tagline: '\u201cNever. Grandpa said a fisher never lets go.\u201d',
+    synopsis: "The sky is a colossal upside-down ocean: fish, whales and dragons swim overhead, rain is leaking seawater, and the sea level falls a little more every year. Renji Cole, a Lv.1 sky fisher, can hook anything \u2014 but his bait is his own luck, and every catch costs him accidents. When he hooks a calamity-class dragon and refuses to cut the line, the Admiralty, pirates, the Deep Court and a bounty ledger all come for the boy whose line goes all the way up \u2014 to where his grandfather has been holding the ocean for thirty years.",
+    cover: 'assets/covers/the-sky-is-an-ocean.webp', total: 110, titles: () => SKY_TITLES, heights: () => ({}),
+    progressKey: 'sky-progress', lastKey: 'sky-last-episode', resumeKey: 'sky-resume',
+    badges: ['Sky Fishing', 'Luck Bait', 'Tide System', 'Found Family', 'Deep Court', 'Holding Together'],
+    seasons: [
+      { n: 1, from: 1, to: 27, name: 'Season 1 \u2014 The Boy Who Fished the Sky' },
+      { n: 2, from: 28, to: 55, name: 'Season 2 \u2014 Islands Above' },
+      { n: 3, from: 56, to: 83, name: 'Season 3 \u2014 The Falling Sea' },
+      { n: 4, from: 84, to: 110, name: 'Season 4 \u2014 The Deep Above' },
+    ],
+  },
 };
 
 let currentSeries = null;
@@ -616,6 +630,13 @@ const ARTWORK = {
     { "src": "assets/artwork/please-fight-me-fairly-god/07-environment.webp", "label": "Environment" },
     { "src": "assets/artwork/please-fight-me-fairly-god/08-demo-fight.webp", "label": "Demo Fight" },
     { "src": "assets/artwork/please-fight-me-fairly-god/09-womens-duel.webp", "label": "Women's Duel" }
+  ],
+  "the-sky-is-an-ocean": [
+    { "src": "assets/artwork/the-sky-is-an-ocean/00-main-cover.webp", "label": "Main Cover" },
+    { "src": "assets/artwork/the-sky-is-an-ocean/01-main-cast.webp", "label": "Main Cast" },
+    { "src": "assets/artwork/the-sky-is-an-ocean/02-adult-female.webp", "label": "Adult Female Cast" },
+    { "src": "assets/artwork/the-sky-is-an-ocean/03-demo-dragon-catch.webp", "label": "Demo Dragon Catch" },
+    { "src": "assets/artwork/the-sky-is-an-ocean/04-new-characters.webp", "label": "New Characters" }
   ]
 };
 
