@@ -93,3 +93,22 @@ html[data-theme="light"] .ssPanelShow{background:rgba(255,250,240,.94);color:var
 .seriesMeta{display:flex;flex-direction:column;flex:1}
 .seriesMeta .btn{margin-top:auto;align-self:flex-start}
 .seriesMeta h2{min-height:2.3em}
+
+/* Phone responsive fix */
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%}
+@media(max-width:760px){
+  .library,.wrap{padding-left:14px;padding-right:14px}
+  .seriesGrid{grid-template-columns:1fr;gap:20px}
+  .seriesCard img{height:auto;aspect-ratio:2/3}
+  .continueGrid,.socialGrid,.workGrid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .epCard img{height:auto;aspect-ratio:2/3}
+  .artGrid{grid-template-columns:repeat(2,1fr)}
+  .artBtn img{height:auto;aspect-ratio:2/3}
+  h1{font-size:clamp(28px,9vw,44px)}
+  .seriesMeta h2{font-size:24px;min-height:0}
+  .readerWrap{padding-left:0;padding-right:0}
+  .readerNav{flex-wrap:wrap}
+  .topbar{flex-wrap:wrap;gap:8px}
+}
