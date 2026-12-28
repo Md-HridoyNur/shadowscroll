@@ -5,4 +5,5 @@ const FAIR_TITLES = {
   "3": "I Only Kill Fairly",
   "4": "Buy Him or Erase Him",
   "5": "Not For Sale",
+  "6": "Nobody Bows",
 };
