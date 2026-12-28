@@ -120,6 +120,7 @@
       html += '<section class="ssSection"><h2>★ Your Favorites</h2><div class="miniGrid">' +
         favList.map(function (s) { return miniCard(s); }).join('') + '</div></section>';
     }
+    html += statsHTML(true);
     var sec = document.createElement('div'); sec.innerHTML = html;
     tools.parentNode.insertBefore(sec, tools);
     insertHero(tools);
@@ -368,6 +369,103 @@
   };
   window.ssHeroGo = function (d) { window.ssHeroSet(heroIdx + d); };
 
+
+  /* ===== Reading statistics (this device only, localStorage) ===== */
+  var STATS_KEY = 'shadowscroll-stats';
+  function loadStats() {
+    try {
+      var st = JSON.parse(localStorage.getItem(STATS_KEY) || 'null');
+      if (st && st.days) return st;
+    } catch (e) {}
+    return { days: {}, seconds: 0 };
+  }
+  function saveStats(st) { lsSet(STATS_KEY, JSON.stringify(st)); }
+  function dayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
+  }
+  function recordStatRead(s, ep) {
+    var st = loadStats(), k = dayKey(), id = s.id + '/' + ep;
+    st.days[k] = st.days[k] || [];
+    if (st.days[k].indexOf(id) < 0) { st.days[k].push(id); saveStats(st); }
+  }
+  /* Active reader time: count 5s ticks only while an episode is open, the
+     tab is visible, and there was activity in the last 60 seconds. */
+  var lastActivity = Date.now(), statsTimer = null;
+  ['scroll', 'click', 'keydown', 'touchstart'].forEach(function (ev) {
+    window.addEventListener(ev, function () { lastActivity = Date.now(); }, { passive: true });
+  });
+  function startStatsTimer() {
+    if (statsTimer) return;
+    statsTimer = setInterval(function () {
+      if (!document.querySelector('.readerWrap') || document.hidden) return;
+      if (Date.now() - lastActivity > 60000) return;
+      var st = loadStats(); st.seconds = (st.seconds || 0) + 5; saveStats(st);
+    }, 5000);
+  }
+  function computeStats() {
+    var counts = readCounts(), st = loadStats();
+    var total = 0, started = 0, finished = 0, best = null;
+    Object.values(SERIES).forEach(function (s) {
+      var read = (counts[s.id] || []).length;
+      var p = null;
+      try { p = getProgress(s); } catch (e) {}
+      var reached = (p && p.ep) ? p.ep : 0;
+      var n = Math.max(read, reached);
+      if (n > 0) started++;
+      if (reached >= s.total || (counts[s.id] || []).indexOf(s.total) >= 0) finished++;
+      total += n;
+      if (n > 0 && (!best || n > best.n)) best = { s: s, n: n };
+    });
+    var today = (st.days[dayKey()] || []).length, week = 0;
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(); d.setDate(d.getDate() - i);
+      week += (st.days[dayKey(d)] || []).length;
+    }
+    return { total: total, started: started, finished: finished, best: best,
+             today: today, week: week, seconds: st.seconds || 0 };
+  }
+  function fmtTime(sec) {
+    if (sec < 60) return sec + ' sec';
+    var m = Math.round(sec / 60);
+    if (m < 60) return m + ' min';
+    return Math.floor(m / 60) + ' h ' + (m % 60) + ' min';
+  }
+  function statsHTML(compact) {
+    var x = computeStats();
+    var cards = [
+      [x.total, 'Episodes read'],
+      [x.started, 'Series started'],
+      [x.finished, 'Series finished'],
+      [x.today, 'Episodes today'],
+      [x.week, 'Episodes this week'],
+      [fmtTime(x.seconds), 'Reading time (approx.)']
+    ];
+    var html = '<section class="ssSection ssStats" id="ssStats"><h2>📊 Your Reading Stats</h2>' +
+      '<p class="ssNote">Saved on this device only — no account, nothing leaves your browser. ' +
+      'Past progress counts toward the totals; today/week and reading time are tracked from now on.</p>';
+    if (x.total === 0) {
+      html += '<p class="tagline">No reading yet on this device. Open any episode and your stats will start here.</p>';
+    } else {
+      html += '<div class="ssStatsGrid">' + cards.map(function (c) {
+        return '<div class="ssStatCard"><strong>' + c[0] + '</strong><span>' + c[1] + '</span></div>';
+      }).join('') + '</div>';
+      if (x.best && !compact) {
+        html += '<p class="ssNote" style="margin-top:14px">Most read: <a href="#/' + x.best.s.id + '">' +
+          esc(x.best.s.title) + '</a> — ' + x.best.n + ' episodes</p>';
+      }
+    }
+    return html + '</section>';
+  }
+  function enhanceContinue() {
+    if (location.hash !== '#/continue') return;
+    var grid = document.querySelector('.continueGrid');
+    if (!grid || document.getElementById('ssStats')) return;
+    var d = document.createElement('div'); d.innerHTML = statsHTML(false);
+    grid.parentNode.insertBefore(d.firstChild, grid);
+  }
+
   /* Most read (this device, honest local data) + genre chips */
   function readCounts() {
     try { return JSON.parse(localStorage.getItem('shadowscroll-reads') || '{}'); } catch (e) { return {}; }
@@ -375,7 +473,11 @@
   function trackRead(s, ep) {
     var r = readCounts();
     r[s.id] = r[s.id] || [];
-    if (r[s.id].indexOf(ep) < 0) { r[s.id].push(ep); lsSet('shadowscroll-reads', JSON.stringify(r)); }
+    if (r[s.id].indexOf(ep) < 0) {
+      r[s.id].push(ep); lsSet('shadowscroll-reads', JSON.stringify(r));
+      recordStatRead(s, ep);
+    }
+    startStatsTimer();
   }
   function allGenres() {
     var g = {};
@@ -626,7 +728,7 @@
     if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
     var gm = location.hash.match(/^#\/genre\/(.+)$/);
     if (gm) { renderGenre(decodeURIComponent(gm[1])); lazyImgs(); return; }
-    enhanceLibrary(); enhanceSeries(); enhanceReader(); lazyImgs();
+    enhanceLibrary(); enhanceSeries(); enhanceReader(); enhanceContinue(); lazyImgs();
   }
   var obs = new MutationObserver(function () { enhance(); });
   obs.observe(document.getElementById('app'), { childList: true });

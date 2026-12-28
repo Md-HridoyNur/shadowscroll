@@ -78,3 +78,11 @@ html[data-theme="light"] .ssProgressChip{background:rgba(255,250,240,.95);color:
 .ssPanelShow.show{opacity:.92;visibility:visible}
 html[data-theme="light"] .ssPanelShow{background:rgba(255,250,240,.94);color:var(--gold2)}
 @media(max-width:640px){.ssPanelShow{top:108px}}
+
+/* Reading statistics */
+.ssStatsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.ssStatCard{background:var(--card,#161616);border:1px solid var(--line,#333);border-radius:14px;padding:16px 12px;text-align:center}
+.ssStatCard strong{display:block;font-size:26px;color:var(--gold2,#ffe9a3);line-height:1.15}
+.ssStatCard span{color:var(--muted,#aaa);font-size:13px}
+.ssStats .ssNote a{color:var(--gold2,#ffe9a3)}
+@media(max-width:640px){.ssStatsGrid{grid-template-columns:repeat(2,1fr)}.ssStatCard strong{font-size:22px}}
