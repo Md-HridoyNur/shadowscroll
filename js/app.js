@@ -756,7 +756,6 @@ function library() {
     <img class="homeLogo" src="assets/logo/shadowscroll-icon.webp" alt="SHADOWSCROLL logo"><h1>SHADOWSCROLL</h1>
     <p class="tagline">Every Shadow Has a Story.</p>
     <div class="seriesGrid">${cards}</div>
-    <div class="enterHint">Click a cover to enter · Reading progress saves exactly where you stop, per series</div>
   </section>`;
   window.scrollTo(0, 0);
 }
