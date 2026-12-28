@@ -232,6 +232,20 @@ const SERIES = {
       { n: 4, from: 93, to: 124, name: 'Season 4 \u2014 High Astral Citadel and the Eclipse Forge' },
     ],
   },
+  'please-fight-me-fairly-god': {
+    id: 'please-fight-me-fairly-god', theme: 'fair', title: 'PLEASE FIGHT ME FAIRLY, GOD', subtitle: 'The Level 1 Equalizer',
+    tagline: '\u201cNow fight me fairly.\u201d',
+    synopsis: "In a world where Level decides worth, Milo Hart is a Lv.1 porter who carries other heroes' bags. Then the Referee System chooses him: survive an enemy's three named attacks, and he can Equalize any hostile foe down to Lv.1 \u2014 dragon, guild queen, Demon King, even god. But every stripped Level must be poured into an object by sunset, or it crushes him. With Foul, the tiny golden whistle imp, a proud tiny dragon, and a legendary kettle, the weakest porter alive starts challenging the Ladder itself.",
+    cover: 'assets/covers/please-fight-me-fairly-god.webp', total: 120, titles: () => FAIR_TITLES, heights: () => ({}),
+    progressKey: 'fair-progress', lastKey: 'fair-last-episode', resumeKey: 'fair-resume',
+    badges: ['Referee System', 'Level Equalizer', 'Porter MC', 'Tiny Dragon', 'Level Relics', 'Found Family'],
+    seasons: [
+      { n: 1, from: 1, to: 29, name: 'Season 1 \u2014 The Equalizer Is Wanted' },
+      { n: 2, from: 30, to: 59, name: 'Season 2 \u2014 Relic Wars' },
+      { n: 3, from: 60, to: 90, name: 'Season 3 \u2014 The Demon King Requests a Duel' },
+      { n: 4, from: 91, to: 120, name: 'Season 4 \u2014 God at Level One' },
+    ],
+  },
 };
 
 let currentSeries = null;
@@ -590,6 +604,18 @@ const ARTWORK = {
     { "src": "assets/artwork/throw-the-spell-straight/04-environment.webp", "label": "Environment" },
     { "src": "assets/artwork/throw-the-spell-straight/05-demo-scene.webp", "label": "Demo Scene" },
     { "src": "assets/artwork/throw-the-spell-straight/06-demo-fight.webp", "label": "Demo Fight" }
+  ],
+  "please-fight-me-fairly-god": [
+    { "src": "assets/artwork/please-fight-me-fairly-god/00-main-cover.webp", "label": "Main Cover" },
+    { "src": "assets/artwork/please-fight-me-fairly-god/01-main-cast.webp", "label": "Main Cast" },
+    { "src": "assets/artwork/please-fight-me-fairly-god/02-family-rival-helper.webp", "label": "Family, Rival & Helper" },
+    { "src": "assets/artwork/please-fight-me-fairly-god/03-adult-female.webp", "label": "Adult Female" },
+    { "src": "assets/artwork/please-fight-me-fairly-god/04-new-adult-female.webp", "label": "New Adult Female" },
+    { "src": "assets/artwork/please-fight-me-fairly-god/05-new-male-cast.webp", "label": "New Male Cast" },
+    { "src": "assets/artwork/please-fight-me-fairly-god/06-lilia-group.webp", "label": "Princess Lilia Group" },
+    { "src": "assets/artwork/please-fight-me-fairly-god/07-environment.webp", "label": "Environment" },
+    { "src": "assets/artwork/please-fight-me-fairly-god/08-demo-fight.webp", "label": "Demo Fight" },
+    { "src": "assets/artwork/please-fight-me-fairly-god/09-womens-duel.webp", "label": "Women's Duel" }
   ]
 };
 
