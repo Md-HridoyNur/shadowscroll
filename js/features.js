@@ -122,6 +122,8 @@
     }
     var sec = document.createElement('div'); sec.innerHTML = html;
     tools.parentNode.insertBefore(sec, tools);
+    insertHero(tools);
+    insertTopAndGenres(sec);
 
     /* Favorite button + genre/status line on each card */
     document.querySelectorAll('.seriesGrid .seriesCard').forEach(function (card) {
@@ -203,19 +205,357 @@
       '<select aria-label="Jump to episode" onchange="location.hash=\'#/' + s.id + '/episode/\'+this.value">' + opts + '</select>' +
       '<button class="btn small secondary" id="ssAutoBtn" onclick="ssAutoScroll(this)">▶ Auto-scroll</button>' +
       '<label class="ssZoom">Zoom <input type="range" min="60" max="100" step="5" value="' + zoom +
-      '" oninput="ssZoom(this.value)"></label>' + favBtn(s) +
+      '" oninput="ssZoom(this.value)"></label>' +
+      '<button class="btn small secondary" id="ssModeBtn" onclick="ssToggleMode()"></button>' +
+      '<button class="btn small secondary" id="ssFsBtn" onclick="ssFullscreen()">⛶ Fullscreen</button>' +
+      '<label class="ssZoom">Brightness <input type="range" min="50" max="120" step="5" value="' +
+      (localStorage.getItem('shadowscroll-brightness') || '100') +
+      '" oninput="ssBrightness(this.value)"></label>' + favBtn(s) +
       '<button class="btn small secondary" onclick="ssShare(\'' + esc(s.title).replace(/'/g, '') + ' Ep. ' + ep + '\')">Share</button>';
     var head = wrap.querySelector('.readerHead');
     head.parentNode.insertBefore(bar, head.nextSibling);
     window.ssZoom(zoom);
+    setupReaderExtras(s, ep);
     setMeta('Episode ' + ep + ' — ' + s.title + ' | SHADOWSCROLL',
       'Read ' + s.title + ' Episode ' + ep + ' on SHADOWSCROLL.',
       'https://shadowscroll.vercel.app/' + s.cover);
   }
 
+  /* ===== Improvement pack: theme, hero, top, genres, reader modes ===== */
+  function lsGet(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* Dark/light theme */
+  function applyThemeLabel() {
+    var b = document.getElementById('ssThemeBtn');
+    if (b) b.textContent = document.documentElement.dataset.theme === 'light' ? '🌙' : '☀';
+  }
+  window.ssToggleTheme = function () {
+    var light = document.documentElement.dataset.theme !== 'light';
+    document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    lsSet('shadowscroll-theme', light ? 'light' : 'dark');
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', light ? '#f4efe2' : '#0a0a0a');
+    applyThemeLabel();
+  };
+  if (lsGet('shadowscroll-theme', 'dark') === 'light') document.documentElement.dataset.theme = 'light';
+  applyThemeLabel();
+
+  /* Lazy-load + blur placeholders */
+  function lazyImgs() {
+    document.querySelectorAll('img').forEach(function (img, i) {
+      if (img.dataset.ssLazy) return;
+      img.dataset.ssLazy = '1';
+      img.decoding = 'async';
+      if (!img.classList.contains('heroSlideImg') && i > 1 && !img.getAttribute('loading')) img.loading = 'lazy';
+      if (!img.complete || !img.naturalWidth) {
+        img.classList.add('ssBlur');
+        img.addEventListener('load', function () { img.classList.remove('ssBlur'); }, { once: true });
+        img.addEventListener('error', function () { img.classList.remove('ssBlur'); }, { once: true });
+      }
+    });
+  }
+
+  /* Hero banner slider */
+  var heroTimer = null, heroIdx = 0;
+  function insertHero(beforeEl) {
+    if (document.getElementById('ssHero')) return;
+    var featured = Object.values(SERIES).slice().sort(function (a, b) {
+      return meta(b).updated.localeCompare(meta(a).updated);
+    }).slice(0, 5);
+    var hero = document.createElement('section');
+    hero.id = 'ssHero'; hero.className = 'ssHero';
+    hero.innerHTML = featured.map(function (s, i) {
+      return '<div class="heroSlide' + (i === 0 ? ' active' : '') + '">' +
+        '<img class="heroSlideImg" src="' + s.cover + '" alt="">' +
+        '<div class="heroShade"></div><div class="heroText">' +
+        '<div class="kicker">Featured · ' + meta(s).genres.join(' · ') + '</div>' +
+        '<h2>' + esc(s.title) + '</h2><p>' + esc(s.tagline) + '</p>' +
+        '<a class="btn" href="#/' + s.id + '">Read Now — ' + s.total + ' Episodes</a></div></div>';
+    }).join('') +
+      '<button class="heroArrow left" onclick="ssHeroGo(-1)" aria-label="Previous featured">‹</button>' +
+      '<button class="heroArrow right" onclick="ssHeroGo(1)" aria-label="Next featured">›</button>' +
+      '<div class="heroDots">' + featured.map(function (_, i) {
+        return '<button class="' + (i === 0 ? 'active' : '') + '" onclick="ssHeroSet(' + i + ')" aria-label="Featured ' + (i + 1) + '"></button>';
+      }).join('') + '</div>';
+    beforeEl.parentNode.insertBefore(hero, beforeEl);
+    heroIdx = 0;
+    if (heroTimer) clearInterval(heroTimer);
+    heroTimer = setInterval(function () {
+      if (!document.getElementById('ssHero')) { clearInterval(heroTimer); heroTimer = null; return; }
+      var h=document.getElementById('ssHero'); if (!document.hidden && !(h&&h.dataset.pause)) window.ssHeroGo(1);
+    }, 5000);
+    hero.addEventListener('mouseenter', function () { hero.dataset.pause = '1'; });
+    hero.addEventListener('mouseleave', function () { delete hero.dataset.pause; });
+  }
+  window.ssHeroSet = function (i) {
+    var slides = document.querySelectorAll('.heroSlide'), dots = document.querySelectorAll('.heroDots button');
+    if (!slides.length) return;
+    heroIdx = (i + slides.length) % slides.length;
+    slides.forEach(function (el, j) { el.classList.toggle('active', j === heroIdx); });
+    dots.forEach(function (el, j) { el.classList.toggle('active', j === heroIdx); });
+  };
+  window.ssHeroGo = function (d) { window.ssHeroSet(heroIdx + d); };
+
+  /* Most read (this device, honest local data) + genre chips */
+  function readCounts() {
+    try { return JSON.parse(localStorage.getItem('shadowscroll-reads') || '{}'); } catch (e) { return {}; }
+  }
+  function trackRead(s, ep) {
+    var r = readCounts();
+    r[s.id] = r[s.id] || [];
+    if (r[s.id].indexOf(ep) < 0) { r[s.id].push(ep); lsSet('shadowscroll-reads', JSON.stringify(r)); }
+  }
+  function allGenres() {
+    var g = {};
+    Object.values(SERIES).forEach(function (s) { meta(s).genres.forEach(function (x) { g[x] = 1; }); });
+    return Object.keys(g).sort();
+  }
+  function genreChips(active) {
+    return '<div class="genreChips">' + allGenres().map(function (g) {
+      return '<a class="genreChip' + (g === active ? ' active' : '') + '" href="#/genre/' +
+        encodeURIComponent(g) + '">' + esc(g) + '</a>';
+    }).join('') + '</div>';
+  }
+  function insertTopAndGenres(sec) {
+    if (document.getElementById('ssTop')) return;
+    var counts = readCounts();
+    var read = Object.values(SERIES).filter(function (s) { return (counts[s.id] || []).length; })
+      .sort(function (a, b) { return counts[b.id].length - counts[a.id].length; });
+    var html;
+    if (read.length) {
+      html = '<section class="ssSection" id="ssTop"><h2>Most Read</h2>' +
+        '<p class="ssNote">Based on episodes you have read on this device.</p><div class="miniGrid">' +
+        read.slice(0, 6).map(function (s) {
+          return miniCard(s, counts[s.id].length + ' episodes read · ' + s.total + ' total');
+        }).join('') + '</div></section>';
+    } else {
+      var picks = Object.values(SERIES).slice().sort(function (a, b) {
+        return meta(b).updated.localeCompare(meta(a).updated);
+      }).slice(0, 6);
+      html = '<section class="ssSection" id="ssTop"><h2>Top Picks</h2>' +
+        '<p class="ssNote">Start here — your most-read series will take this spot as you read.</p><div class="miniGrid">' +
+        picks.map(function (s) { return miniCard(s, s.total + ' episodes · ' + meta(s).status); }).join('') +
+        '</div></section>';
+    }
+    html += '<section class="ssSection"><h2>Browse by Genre</h2>' + genreChips(null) + '</section>';
+    var d = document.createElement('div'); d.innerHTML = html;
+    sec.parentNode.insertBefore(d, sec.nextSibling);
+  }
+  function renderGenre(name) {
+    var appEl = document.getElementById('app');
+    if (appEl.dataset.ssGenre === name && document.getElementById('ssGenreView')) return;
+    appEl.dataset.ssGenre = name;
+    var list = Object.values(SERIES).filter(function (s) { return meta(s).genres.indexOf(name) >= 0; });
+    document.title = name + ' — SHADOWSCROLL';
+    appEl.innerHTML = '<div class="wrap" id="ssGenreView"><div class="kicker">Genre</div>' +
+      '<h1>' + esc(name) + '</h1><p class="tagline">' + list.length + ' series</p>' +
+      genreChips(name) +
+      '<div class="seriesGrid">' + list.map(function (s) {
+        return '<a class="seriesCard" href="#/' + s.id + '"><img loading="lazy" src="' + s.cover +
+          '" alt="' + esc(s.title) + ' cover"><div class="seriesMeta"><div class="kicker">SHADOWSCROLL</div>' +
+          '<h2>' + esc(s.title) + '</h2><div class="tagline">' + esc(s.subtitle) + '</div>' +
+          '<p class="tagline">' + esc(s.tagline) + '</p><span class="btn">Enter</span>' +
+          '<div class="ssMeta"><span>' + meta(s).genres.join(' · ') + '</span>' +
+          '<span class="ssStatus">' + meta(s).status + ' · ' + s.total + ' eps</span></div></div></a>';
+      }).join('') + '</div><p style="margin-top:26px"><a class="btn secondary" href="#/library">← Library</a></p></div>';
+    window.scrollTo(0, 0);
+  }
+
+  /* Reader: modes, tap zones, fullscreen, brightness, preload, auto-next */
+  var readMode = lsGet('shadowscroll-readmode', 'scroll');
+  var pageIdx = 0, autoNextTimer = null, autoNextKey = '', autoCancelledKey = '';
+  var origSave = window.saveProgress;
+  window.saveProgress = function () {
+    if (readMode === 'page' && currentSeries && currentEpisode &&
+        document.querySelector('.pages.pageMode')) {
+      var data = { ep: currentEpisode, page: pageIdx, frac: 0, scrollY: 0, ts: Date.now() };
+      localStorage.setItem(currentSeries.progressKey, JSON.stringify(data));
+      localStorage.setItem(currentSeries.lastKey, String(currentEpisode));
+    } else if (origSave) origSave();
+  };
+  window.ssBrightness = function (v) {
+    var pages = document.querySelector('.pages');
+    if (pages) pages.style.filter = 'brightness(' + v + '%)';
+    lsSet('shadowscroll-brightness', v);
+  };
+  window.ssFullscreen = function () {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } catch (e) {}
+  };
+  document.addEventListener('fullscreenchange', function () {
+    var b = document.getElementById('ssFsBtn');
+    if (b) b.textContent = document.fullscreenElement ? '⛶ Exit Fullscreen' : '⛶ Fullscreen';
+  });
+  function modeBtnLabel() {
+    var b = document.getElementById('ssModeBtn');
+    if (b) b.textContent = readMode === 'page' ? '📜 Scroll Mode' : '📖 Page Mode';
+  }
+  window.ssToggleMode = function () {
+    readMode = readMode === 'page' ? 'scroll' : 'page';
+    lsSet('shadowscroll-readmode', readMode);
+    modeBtnLabel();
+    var s = currentSeriesFromHash(), m = location.hash.match(/episode\/(\d+)/);
+    if (s && m) setupReaderExtras(s, parseInt(m[1], 10), true);
+  };
+  function preloadNext(s, ep) {
+    if (ep >= s.total) return;
+    var load = function () {
+      for (var p = 0; p < 16; p++) { var im = new Image(); im.src = epPage(s, ep + 1, p); }
+    };
+    if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 4000 });
+    else setTimeout(load, 1500);
+  }
+  function hideAutoNext() {
+    if (autoNextTimer) { clearInterval(autoNextTimer); autoNextTimer = null; }
+    var el = document.getElementById('ssAutoNext');
+    if (el) el.remove();
+  }
+  window.ssAutoCancel = function () { autoCancelledKey = autoNextKey; hideAutoNext(); };
+  window.ssAutoGo = function () {
+    var s = currentSeriesFromHash(), m = location.hash.match(/episode\/(\d+)/);
+    hideAutoNext();
+    if (s && m) location.hash = '#/' + s.id + '/episode/' + (parseInt(m[1], 10) + 1);
+  };
+  function maybeAutoNext(s, ep) {
+    if (ep >= s.total) return;
+    var key = s.id + '/' + ep;
+    if (autoCancelledKey === key || document.getElementById('ssAutoNext')) return;
+    autoNextKey = key;
+    var left = 5;
+    var el = document.createElement('div');
+    el.id = 'ssAutoNext'; el.className = 'ssAutoNext';
+    el.innerHTML = '<span>Next episode in <strong id="ssAutoCount">' + left + '</strong>…</span>' +
+      '<button class="btn small" onclick="ssAutoGo()">Episode ' + (ep + 1) + ' →</button>' +
+      '<button class="btn small secondary" onclick="ssAutoCancel()">Cancel</button>';
+    document.body.appendChild(el);
+    autoNextTimer = setInterval(function () {
+      left--;
+      var c = document.getElementById('ssAutoCount');
+      if (c) c.textContent = left;
+      if (left <= 0) window.ssAutoGo();
+    }, 1000);
+  }
+  function showPage(i) {
+    var imgs = document.querySelectorAll('.pages img');
+    if (!imgs.length) return;
+    pageIdx = Math.max(0, Math.min(imgs.length - 1, i));
+    imgs.forEach(function (img, j) { img.classList.toggle('ssActive', j === pageIdx); });
+    var counter = document.getElementById('ssPageCounter');
+    if (counter) counter.textContent = 'Page ' + (pageIdx + 1) + ' / ' + imgs.length;
+    var chip = document.getElementById('ssProgressChip');
+    if (chip) chip.textContent = 'Page ' + (pageIdx + 1) + ' / ' + imgs.length;
+    var bar = document.getElementById('progressBar');
+    if (bar) bar.style.width = ((pageIdx + 1) / imgs.length * 100) + '%';
+    window.saveProgress();
+    var s = currentSeriesFromHash(), m = location.hash.match(/episode\/(\d+)/);
+    if (pageIdx === imgs.length - 1 && s && m) maybeAutoNext(s, parseInt(m[1], 10));
+    else hideAutoNext();
+  }
+  window.ssPageNav = function (d) {
+    var imgs = document.querySelectorAll('.pages img');
+    var s = currentSeriesFromHash(), m = location.hash.match(/episode\/(\d+)/);
+    if (!s || !m) return;
+    var ep = parseInt(m[1], 10);
+    if (pageIdx + d >= imgs.length) { if (ep < s.total) location.hash = '#/' + s.id + '/episode/' + (ep + 1); return; }
+    if (pageIdx + d < 0) { if (ep > 1) location.hash = '#/' + s.id + '/episode/' + (ep - 1); return; }
+    showPage(pageIdx + d);
+    window.scrollTo(0, 0);
+  };
+  function setupReaderExtras(s, ep, keepPage) {
+    trackRead(s, ep);
+    preloadNext(s, ep);
+    modeBtnLabel();
+    window.ssBrightness(lsGet('shadowscroll-brightness', '100'));
+    var wrap = document.querySelector('.readerWrap');
+    var pages = document.querySelector('.pages');
+    if (!wrap || !pages) return;
+    if (!document.getElementById('ssProgressChip')) {
+      var chip = document.createElement('div');
+      chip.id = 'ssProgressChip'; chip.className = 'ssProgressChip';
+      chip.textContent = 'Page 1 / 16';
+      document.body.appendChild(chip);
+    }
+    if (!document.getElementById('ssPageNav')) {
+      var nav = document.createElement('div');
+      nav.id = 'ssPageNav'; nav.className = 'ssPageNav';
+      nav.innerHTML = '<button class="btn secondary" onclick="ssPageNav(-1)">‹ Prev Page</button>' +
+        '<span id="ssPageCounter">Page 1 / 16</span>' +
+        '<button class="btn" onclick="ssPageNav(1)">Next Page ›</button>' +
+        '<div class="ssTapHint">Tap right side for next page · left side for previous</div>';
+      pages.parentNode.insertBefore(nav, pages.nextSibling);
+      var left = document.createElement('div'); left.className = 'ssTapZone left';
+      left.onclick = function () { window.ssPageNav(-1); };
+      var right = document.createElement('div'); right.className = 'ssTapZone right';
+      right.onclick = function () { window.ssPageNav(1); };
+      pages.appendChild(left); pages.appendChild(right);
+    }
+    if (readMode === 'page') {
+      wrap.classList.add('ssPageMode'); pages.classList.add('pageMode');
+      var p = getProgress(s);
+      var start = keepPage ? pageIdx : ((p && p.ep === ep) ? (p.page || 0) : 0);
+      showPage(start);
+      window.scrollTo(0, 0);
+    } else {
+      wrap.classList.remove('ssPageMode'); pages.classList.remove('pageMode');
+      document.querySelectorAll('.pages img').forEach(function (img) { img.classList.remove('ssActive'); });
+      hideAutoNext();
+    }
+  }
+  /* Scroll-mode progress chip + auto-next near bottom */
+  var scrollTick = false;
+  window.addEventListener('scroll', function () {
+    if (scrollTick) return; scrollTick = true;
+    requestAnimationFrame(function () {
+      scrollTick = false;
+      var chip = document.getElementById('ssProgressChip');
+      var wrap = document.querySelector('.readerWrap');
+      if (!wrap) { if (chip) chip.remove(); hideAutoNext(); return; }
+      if (readMode !== 'scroll') return;
+      var imgs = document.querySelectorAll('.pages img');
+      var y = window.scrollY + window.innerHeight * 0.4, cur = 0;
+      imgs.forEach(function (img, i) { if (y >= img.offsetTop) cur = i; });
+      if (chip) chip.textContent = 'Page ' + (cur + 1) + ' / ' + imgs.length;
+      var s = currentSeriesFromHash(), m = location.hash.match(/episode\/(\d+)/);
+      if (s && m && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 500) {
+        maybeAutoNext(s, parseInt(m[1], 10));
+      }
+    });
+  }, { passive: true });
+  /* Keyboard shortcuts */
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    var s = currentSeriesFromHash(), m = location.hash.match(/episode\/(\d+)/);
+    if (e.key === 'f' || e.key === 'F') { if (m) window.ssFullscreen(); return; }
+    if (!s || !m) return;
+    var ep = parseInt(m[1], 10);
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (readMode === 'page') window.ssPageNav(1);
+      else if (ep < s.total) location.hash = '#/' + s.id + '/episode/' + (ep + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (readMode === 'page') window.ssPageNav(-1);
+      else if (ep > 1) location.hash = '#/' + s.id + '/episode/' + (ep - 1);
+    }
+  });
+  window.addEventListener('hashchange', function () {
+    hideAutoNext();
+    var appEl = document.getElementById('app');
+    if (!/^#\/genre\//.test(location.hash)) delete appEl.dataset.ssGenre;
+    var chip = document.getElementById('ssProgressChip');
+    if (chip && !/episode\//.test(location.hash)) chip.remove();
+  });
+
+
   function enhance() {
     if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
-    enhanceLibrary(); enhanceSeries(); enhanceReader();
+    var gm = location.hash.match(/^#\/genre\/(.+)$/);
+    if (gm) { renderGenre(decodeURIComponent(gm[1])); lazyImgs(); return; }
+    enhanceLibrary(); enhanceSeries(); enhanceReader(); lazyImgs();
   }
   var obs = new MutationObserver(function () { enhance(); });
   obs.observe(document.getElementById('app'), { childList: true });

@@ -21,3 +21,52 @@
 .ssZoom{color:var(--muted,#bbb);font-size:14px;display:flex;gap:6px;align-items:center}
 .pages{margin:0 auto}
 @media(max-width:640px){.ssReaderTools{top:56px}.miniGrid{grid-template-columns:1fr 1fr}.miniCard strong{font-size:12.5px}}
+
+/* Improvement pack */
+.ssThemeBtn{background:var(--card);color:var(--gold2);border:1px solid var(--line);border-radius:999px;width:40px;height:40px;font-size:17px;cursor:pointer;flex:0 0 auto}
+.ssThemeBtn:hover{border-color:var(--gold)}
+html[data-theme="light"] body{--bg:#f4efe2;--bg2:#ece3cf;--card:#fffaf0;--line:#d8c9a3;--gold:#9a7b1e;--gold2:#7a5f10;--text:#241d0e;--muted:#6b5f45;background:radial-gradient(1200px 600px at 50% -100px,#fff6dd 0,var(--bg) 55%)}
+html[data-theme="light"] .topbar{background:rgba(244,239,226,.94)}
+html[data-theme="light"] .synopsis{color:#3a3120}
+html[data-theme="light"] .ssReaderTools{background:rgba(255,250,240,.92)}
+html[data-theme="light"] .mainNav a.active{color:#fffaf0}
+html[data-theme="light"] .btn{color:#fffaf0}
+html[data-theme="light"] .btn.secondary{color:var(--gold2)}
+html[data-theme="light"] .readBadge{color:#fffaf0}
+html[data-theme="light"] footer{color:var(--gold2)}
+img.ssBlur{filter:blur(14px);opacity:.55;transform:scale(1.02)}
+img{transition:filter .45s ease,opacity .45s ease}
+.ssHero{position:relative;max-width:1100px;margin:30px auto 6px;height:420px;border-radius:20px;overflow:hidden;border:1px solid var(--line);text-align:left;background:#000}
+.heroSlide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.heroSlide.active{opacity:1;pointer-events:auto}
+.heroSlideImg{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.heroShade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82) 0,rgba(0,0,0,.45) 55%,rgba(0,0,0,.05) 100%)}
+.heroText{position:absolute;left:34px;bottom:44px;max-width:560px;color:#f5f1e3}
+.heroText h2{font-size:clamp(28px,4.5vw,46px);margin:6px 0;color:#f3d97b;line-height:1.08}
+.heroText p{font-style:italic;color:#e8e2cf;line-height:1.5;margin:0 0 12px}
+.heroArrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(212,175,55,.7);background:rgba(0,0,0,.55);color:#f3d97b;font-size:28px;cursor:pointer;line-height:1}
+.heroArrow.left{left:14px}.heroArrow.right{right:14px}
+.heroDots{position:absolute;bottom:16px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:3}
+.heroDots button{width:11px;height:11px;border-radius:50%;border:1px solid #d4af37;background:transparent;cursor:pointer;padding:0}
+.heroDots button.active{background:#d4af37}
+@media(max-width:640px){.ssHero{height:340px}.heroText{left:20px;right:20px;bottom:52px}.heroArrow{display:none}}
+.ssNote{color:var(--muted);font-size:14px;margin:-6px 0 14px}
+.genreChips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 20px}
+.genreChip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:8px 16px;font-size:14px}
+.genreChip:hover{border-color:var(--gold);color:var(--gold2)}
+.genreChip.active{background:var(--gold);color:#1a1405;font-weight:bold;border-color:var(--gold)}
+.pages{position:relative}
+.pages.pageMode img{display:none}
+.pages.pageMode img.ssActive{display:block}
+.ssTapZone{display:none}
+.pages.pageMode .ssTapZone{display:block;position:absolute;top:0;bottom:0;width:28%;z-index:5;cursor:pointer}
+.ssTapZone.left{left:0}.ssTapZone.right{right:0}
+.ssPageNav{display:none}
+.readerWrap.ssPageMode .ssPageNav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:18px 0}
+.ssPageNav .btn{margin:0}
+#ssPageCounter{color:var(--gold2);font-weight:bold;min-width:96px;text-align:center}
+.ssTapHint{flex-basis:100%;text-align:center;color:var(--muted);font-size:13px}
+.ssProgressChip{position:fixed;right:16px;bottom:16px;z-index:90;background:rgba(10,10,10,.85);color:#f3d97b;border:1px solid var(--gold);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:bold}
+html[data-theme="light"] .ssProgressChip{background:rgba(255,250,240,.95);color:var(--gold2)}
+.ssAutoNext{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:120;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:rgba(10,10,10,.94);color:#f5f1e3;border:1px solid var(--gold);border-radius:16px;padding:14px 18px;box-shadow:0 18px 50px rgba(0,0,0,.6);max-width:94vw}
+.ssAutoNext .btn{margin:0}
