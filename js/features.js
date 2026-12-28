@@ -211,15 +211,86 @@
       '<label class="ssZoom">Brightness <input type="range" min="50" max="120" step="5" value="' +
       (localStorage.getItem('shadowscroll-brightness') || '100') +
       '" oninput="ssBrightness(this.value)"></label>' + favBtn(s) +
-      '<button class="btn small secondary" onclick="ssShare(\'' + esc(s.title).replace(/'/g, '') + ' Ep. ' + ep + '\')">Share</button>';
+      '<button class="btn small secondary" onclick="ssShare(\'' + esc(s.title).replace(/'/g, '') + ' Ep. ' + ep + '\')">Share</button>' +
+      '<button class="btn small secondary" id="ssHideBtn" onclick="ssPanelHide()" title="Hide panel (tap page center to bring back)">Hide ▾</button>';
     var head = wrap.querySelector('.readerHead');
     head.parentNode.insertBefore(bar, head.nextSibling);
+    setupPanelAutoHide(bar, wrap);
     window.ssZoom(zoom);
     setupReaderExtras(s, ep);
     setMeta('Episode ' + ep + ' — ' + s.title + ' | SHADOWSCROLL',
       'Read ' + s.title + ' Episode ' + ep + ' on SHADOWSCROLL.',
       'https://shadowscroll.vercel.app/' + s.cover);
   }
+
+
+  /* Reader panel auto-hide: idle/scroll hides, center tap or ⚙ brings back */
+  var panelTimer = null, panelLastY = 0;
+  function panelEl() { return document.getElementById('ssReaderTools'); }
+  function panelShowBtn() {
+    var b = document.getElementById('ssPanelShow');
+    if (!b) {
+      b = document.createElement('button');
+      b.id = 'ssPanelShow'; b.className = 'ssPanelShow'; b.textContent = '⚙';
+      b.title = 'Show reader controls'; b.setAttribute('aria-label', 'Show reader controls');
+      b.onclick = function () { window.ssPanelShow(); };
+      document.body.appendChild(b);
+    }
+    return b;
+  }
+  window.ssPanelHide = function () {
+    var bar = panelEl(); if (!bar) return;
+    bar.classList.add('ssPanelHidden');
+    panelShowBtn().classList.add('show');
+    if (panelTimer) { clearTimeout(panelTimer); panelTimer = null; }
+  };
+  window.ssPanelShow = function () {
+    var bar = panelEl(); if (!bar) return;
+    bar.classList.remove('ssPanelHidden');
+    var b = document.getElementById('ssPanelShow');
+    if (b) b.classList.remove('show');
+    panelArm();
+  };
+  function panelArm() {
+    if (panelTimer) clearTimeout(panelTimer);
+    panelTimer = setTimeout(function () {
+      var bar = panelEl();
+      if (bar && !bar.contains(document.activeElement)) window.ssPanelHide();
+      else panelArm();
+    }, 4000);
+  }
+  function setupPanelAutoHide(bar, wrap) {
+    panelLastY = window.scrollY;
+    panelArm();
+    bar.addEventListener('mouseenter', function () { if (panelTimer) clearTimeout(panelTimer); });
+    bar.addEventListener('mouseleave', panelArm);
+    bar.addEventListener('focusin', function () { if (panelTimer) clearTimeout(panelTimer); });
+    bar.addEventListener('focusout', panelArm);
+    bar.addEventListener('touchstart', function () { if (panelTimer) clearTimeout(panelTimer); }, { passive: true });
+    var pages = wrap.querySelector('.pages');
+    if (pages && !pages.dataset.ssPanelTap) {
+      pages.dataset.ssPanelTap = '1';
+      pages.addEventListener('click', function (e) {
+        if (e.target.classList && e.target.classList.contains('ssTapZone')) return;
+        var r = pages.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width;
+        if (pages.classList.contains('pageMode') && (x < 0.28 || x > 0.72)) return;
+        var bar2 = panelEl(); if (!bar2) return;
+        if (bar2.classList.contains('ssPanelHidden')) window.ssPanelShow();
+        else window.ssPanelHide();
+      });
+    }
+  }
+  window.addEventListener('scroll', function () {
+    var bar = panelEl(); if (!bar) return;
+    var y = window.scrollY;
+    if (y > panelLastY + 60 && y > 300 && !bar.contains(document.activeElement)) window.ssPanelHide();
+    if (Math.abs(y - panelLastY) > 60) panelLastY = y;
+  }, { passive: true });
+  window.addEventListener('hashchange', function () {
+    var b = document.getElementById('ssPanelShow');
+    if (b && !/episode\//.test(location.hash)) b.remove();
+  });
 
   /* ===== Improvement pack: theme, hero, top, genres, reader modes ===== */
   function lsGet(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
