@@ -86,3 +86,10 @@ html[data-theme="light"] .ssPanelShow{background:rgba(255,250,240,.94);color:var
 .ssStatCard span{color:var(--muted,#aaa);font-size:13px}
 .ssStats .ssNote a{color:var(--gold2,#ffe9a3)}
 @media(max-width:640px){.ssStatsGrid{grid-template-columns:repeat(2,1fr)}.ssStatCard strong{font-size:22px}}
+
+/* Card alignment: equal-height cards, Enter/genre/meta pinned to bottom */
+.seriesGrid{align-items:stretch}
+.seriesCard{display:flex;flex-direction:column;height:100%}
+.seriesMeta{display:flex;flex-direction:column;flex:1}
+.seriesMeta .btn{margin-top:auto;align-self:flex-start}
+.seriesMeta h2{min-height:2.3em}
