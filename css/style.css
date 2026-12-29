@@ -210,3 +210,18 @@ body.theme-golden{--bg:#0b0a07;--bg2:#15120a;--card:#1c180e;--line:#6e5716;--gol
 body.theme-golden .btn{color:#1a1402}
 body.theme-golden .btn.secondary{color:var(--gold2)}
 body.theme-golden .readBadge{color:#1a1402}
+
+body.theme-atlas{--bg:#0d0a07;--bg2:#171208;--card:#1e180e;--line:#5e4a22;--gold:#c0392b;--gold2:#e8c97a;--text:#f7efdc;--muted:#c4b28d;background:radial-gradient(1200px 600px at 50% -100px,#33240f 0,var(--bg) 55%)}
+body.theme-atlas .btn{color:#fff3e0}
+body.theme-atlas .btn.secondary{color:var(--gold2)}
+body.theme-atlas .readBadge{color:#fff3e0}
+
+body.theme-verse{--bg:#0a0812;--bg2:#130e22;--card:#1a1430;--line:#453266;--gold:#8b5cf6;--gold2:#e9d5ff;--text:#f4efff;--muted:#b3a6d6;background:radial-gradient(1200px 600px at 50% -100px,#271a4d 0,var(--bg) 55%)}
+body.theme-verse .btn{color:#fff}
+body.theme-verse .btn.secondary{color:var(--gold2)}
+body.theme-verse .readBadge{color:#fff}
+
+body.theme-door{--bg:#081014;--bg2:#0d1a20;--card:#12242c;--line:#26505e;--gold:#e67e22;--gold2:#ffd9a8;--text:#eef7f5;--muted:#a3c0bb;background:radial-gradient(1200px 600px at 50% -100px,#123240 0,var(--bg) 55%)}
+body.theme-door .btn{color:#fff7ec}
+body.theme-door .btn.secondary{color:var(--gold2)}
+body.theme-door .readBadge{color:#fff7ec}

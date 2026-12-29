@@ -32,6 +32,9 @@ that resumes exactly where you stopped — per series, down to the page.
   </tr>
   <tr>
     <td align="center" width="25%"><img src="assets/covers/the-sky-is-an-ocean.webp" height="480"></td>
+    <td align="center" width="25%"><img src="assets/covers/the-map-that-bleeds.webp" height="480"></td>
+    <td align="center" width="25%"><img src="assets/covers/chant-or-die-mage.webp" height="480"></td>
+    <td align="center" width="25%"><img src="assets/covers/wrong-door-sorry.webp" height="480"></td>
   </tr>
 </table>
 
