@@ -1,6 +1,6 @@
 /* SHADOWSCROLL service worker — versioned, network-first for code/data so
    updates always land; cache-first for immutable covers/pages. */
-var VERSION = 'shadowscroll-v4';
+var VERSION = 'shadowscroll-v5';
 var SHELL = ['./', 'index.html', 'css/style.css', 'css/features.css', 'js/app.js', 'js/features.js', 'manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
@@ -18,14 +18,14 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(caches.match(e.request).then(function (hit) {
       return hit || fetch(e.request).then(function (res) {
         var copy = res.clone();
-        caches.open(VERSION).then(function (c) { c.put(e.request, copy); });
+        if (res.ok) caches.open(VERSION).then(function (c) { c.put(e.request, copy); });
         return res;
       });
     }));
   } else {
     e.respondWith(fetch(e.request).then(function (res) {
       var copy = res.clone();
-      caches.open(VERSION).then(function (c) { c.put(e.request, copy); });
+      if (res.ok) caches.open(VERSION).then(function (c) { c.put(e.request, copy); });
       return res;
     }).catch(function () { return caches.match(e.request); }));
   }
