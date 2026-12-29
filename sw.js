@@ -1,6 +1,6 @@
 /* SHADOWSCROLL service worker — versioned, network-first for code/data so
    updates always land; cache-first for immutable covers/pages. */
-var VERSION = 'shadowscroll-v6';
+var VERSION = 'shadowscroll-v7';
 var SHELL = ['./', 'index.html', 'css/style.css', 'css/features.css', 'js/app.js', 'js/features.js', 'manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
