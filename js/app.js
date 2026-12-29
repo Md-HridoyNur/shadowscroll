@@ -316,6 +316,20 @@ const SERIES = {
       { n: 4, from: 84, to: 110, name: 'Season 4 \u2014 Your Seat' },
     ],
   },
+  'my-shadow-works-the-night-shift': {
+    id: 'my-shadow-works-the-night-shift', theme: 'ash', title: 'MY SHADOW WORKS THE NIGHT SHIFT', subtitle: 'I Sleep, My Shadow Grinds',
+    tagline: '\u201cWE NEED TO TALK ABOUT MY SALARY.\u201d',
+    synopsis: "Renji Vale, 23, Lv. 1, is the Day Guild's most useless clerk, passed over for promotion eleven times. What nobody knows is that when he falls asleep at night, his shadow stands up, leaves his body, and goes to work: clearing dungeons, killing night bosses, and bringing home loot. Renji wakes up leveled, bruised, richer, and with no memory of any of it. Then the shadow starts leaving notes on the wall: Boss killed today. Day off tomorrow. \u2014 Shade",
+    cover: 'assets/covers/my-shadow-works-the-night-shift.webp', total: 110, titles: () => SHADOW_TITLES, heights: () => ({}),
+    progressKey: 'shadow-progress', lastKey: 'shadow-last-episode', resumeKey: 'shadow-resume',
+    badges: ["Night Shift", "Salary Notes", "Day Off", "Shared Body", "Found Family", "Brothers"],
+    seasons: [
+      { n: 1, from: 1, to: 27, name: 'Season 1 \u2014 Clock In' },
+      { n: 2, from: 28, to: 55, name: 'Season 2 \u2014 Night Court' },
+      { n: 3, from: 56, to: 83, name: 'Season 3 \u2014 The Watchman' },
+      { n: 4, from: 84, to: 110, name: 'Season 4 \u2014 Day Off Tomorrow' },
+    ],
+  },
 };
 
 let currentSeries = null;
@@ -719,6 +733,13 @@ const ARTWORK = {
     { "src": "assets/artwork/the-train-that-never-stops/01-main-cast-train.webp", "label": "Main Cast" },
     { "src": "assets/artwork/the-train-that-never-stops/02-adult-female-train-v2-distinct.webp", "label": "Adult Female Cast" },
     { "src": "assets/artwork/the-train-that-never-stops/03-demo-page-wrong-punch.webp", "label": "Demo Page" }
+  ],
+  "my-shadow-works-the-night-shift": [
+    { "src": "assets/artwork/my-shadow-works-the-night-shift/00-main-cover-night-shift.webp", "label": "Main Cover" },
+    { "src": "assets/artwork/my-shadow-works-the-night-shift/01-main-cast-night-shift.webp", "label": "Main Cast" },
+    { "src": "assets/artwork/my-shadow-works-the-night-shift/02-adult-female-night-shift.webp", "label": "Adult Female Cast" },
+    { "src": "assets/artwork/my-shadow-works-the-night-shift/03-demo-page-night-shift.webp", "label": "Demo Page" },
+    { "src": "assets/artwork/my-shadow-works-the-night-shift/04-environment-night-shift.webp", "label": "Environment" }
   ],
 };
 
