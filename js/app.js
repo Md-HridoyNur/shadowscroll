@@ -260,6 +260,48 @@ const SERIES = {
       { n: 4, from: 84, to: 110, name: 'Season 4 \u2014 The Deep Above' },
     ],
   },
+  'the-map-that-bleeds': {
+    id: 'the-map-that-bleeds', theme: 'atlas', title: 'THE MAP THAT BLEEDS', subtitle: 'The Boy Who Redraws the World',
+    tagline: '\u201cPlease stop bleeding on geography.\u201d',
+    synopsis: "The nine continents are the bodies of nine dead gods, and the ninth is still alive \u2014 asleep, dreaming, and moving a little further every night. Kael Rune, a Lv.1 cartographer, can redraw any place he has walked and make the world obey the map \u2014 but the ink is his own blood, and every erasure costs a memory. Arrested for unlicensed geography after his village wakes up in a desert, Kael is bought by sky-pirate queen Vespera Gale and dragged across a world that will not stay still, searching for his sister Sera, who was erased from every map ever drawn.",
+    cover: 'assets/covers/the-map-that-bleeds.webp', total: 110, titles: () => MAP_TITLES, heights: () => ({}),
+    progressKey: 'map-progress', lastKey: 'map-last-episode', resumeKey: 'map-resume',
+    badges: ['Living Cartography', 'Blood Ink', 'Atlas System', 'Compass the Fox', 'Erasure Price', 'Found Family'],
+    seasons: [
+      { n: 1, from: 1, to: 27, name: 'Season 1 \u2014 Unlicensed Geography' },
+      { n: 2, from: 28, to: 55, name: 'Season 2 \u2014 The Continent Turns' },
+      { n: 3, from: 56, to: 83, name: 'Season 3 \u2014 The Erasure War' },
+      { n: 4, from: 84, to: 110, name: 'Season 4 \u2014 The Living Continent' },
+    ],
+  },
+  'chant-or-die-mage': {
+    id: 'chant-or-die-mage', theme: 'verse', title: 'CHANT OR DIE, MAGE!', subtitle: 'The Rhyming Spellblade',
+    tagline: '\u201cO flame that sleeps in dragon\u2019s breath, awake and dance the dance of death!\u201d',
+    synopsis: "Kael Thorne is a Lv.1 mage who can only cast in rhyming poetry \u2014 two lines for a spark, four for a firestorm, eight for a dragon, sixteen for a city. Every verse must be new, every rhyme must land, and if he is interrupted mid-poem the gathered power detonates through him. Expelled from the Academy, mocked by silent battle-mages, and haunted by his dead master who never finished the sixteenth line, Kael fights earplug squads, silence fields and rhyme-stealing church poets with a sword named Verse and a parrot who finishes his lines \u2014 badly.",
+    cover: 'assets/covers/chant-or-die-mage.webp', total: 110, titles: () => CHANT_TITLES, heights: () => ({}),
+    progressKey: 'chant-progress', lastKey: 'chant-last-episode', resumeKey: 'chant-resume',
+    badges: ['Verse Magic', 'Rhyme or Fizzle', 'Spellblade', 'Echo the Parrot', 'Backlash Risk', 'Found Family'],
+    seasons: [
+      { n: 1, from: 1, to: 27, name: 'Season 1 \u2014 The Boy Who Failed the Ten Lines' },
+      { n: 2, from: 28, to: 55, name: 'Season 2 \u2014 Silence Fields' },
+      { n: 3, from: 56, to: 83, name: 'Season 3 \u2014 The Rhyme War' },
+      { n: 4, from: 84, to: 110, name: 'Season 4 \u2014 The Sixteenth Line' },
+    ],
+  },
+  'wrong-door-sorry': {
+    id: 'wrong-door-sorry', theme: 'door', title: 'WRONG DOOR, SORRY!', subtitle: 'Every Door Is the Wrong Door',
+    tagline: '\u201cSorry! Wrong door!\u201d',
+    synopsis: "Talis is a courier in a world where every door is a portal \u2014 and he has a gift for opening exactly the wrong one. A delivery to a lighthouse lands him in a bodyguard\u2019s staircase; a knock meant for a bakery opens onto a war council. With Mira the bodyguard, Brok the door-maker, and a lantern that sparks at lies, Talis runs packages through Fog-Harbor, the Hinge Academy and the Sun-Citadel while the Lock-Seal squad hunts the boy whose wrong doors keep arriving at the right place \u2014 all the way to the First Door, and home.",
+    cover: 'assets/covers/wrong-door-sorry.webp', total: 122, titles: () => WRONG_DOOR_TITLES, heights: () => ({}),
+    progressKey: 'door-progress', lastKey: 'door-last-episode', resumeKey: 'door-resume',
+    badges: ['Portal Doors', 'Courier Chaos', 'Knock System', 'Wrong-Door Comedy', 'Found Family', 'Destination: Home'],
+    seasons: [
+      { n: 1, from: 1, to: 28, name: 'Season 1 \u2014 Fog-Harbor and the Lighthouse' },
+      { n: 2, from: 29, to: 58, name: 'Season 2 \u2014 The Hinge Academy' },
+      { n: 3, from: 59, to: 90, name: 'Season 3 \u2014 The Lock-Seal Hunt' },
+      { n: 4, from: 91, to: 122, name: 'Season 4 \u2014 The Sun-Citadel and the First Door' },
+    ],
+  },
 };
 
 let currentSeries = null;
@@ -637,8 +679,29 @@ const ARTWORK = {
     { "src": "assets/artwork/the-sky-is-an-ocean/02-adult-female.webp", "label": "Adult Female Cast" },
     { "src": "assets/artwork/the-sky-is-an-ocean/03-demo-dragon-catch.webp", "label": "Demo Dragon Catch" },
     { "src": "assets/artwork/the-sky-is-an-ocean/04-new-characters.webp", "label": "New Characters" }
+  ],
+  "the-map-that-bleeds": [
+    { "src": "assets/artwork/the-map-that-bleeds/00-main-cover-living-continent.webp", "label": "Main Cover" },
+    { "src": "assets/artwork/the-map-that-bleeds/01-main-cast-atlas.webp", "label": "Main Cast" },
+    { "src": "assets/artwork/the-map-that-bleeds/02-adult-female-atlas.webp", "label": "Adult Female Cast" },
+    { "src": "assets/artwork/the-map-that-bleeds/03-demo-page-river.webp", "label": "Demo Page" },
+    { "src": "assets/artwork/the-map-that-bleeds/04-environment-nine-continents.webp", "label": "Environment" }
+  ],
+  "chant-or-die-mage": [
+    { "src": "assets/artwork/chant-or-die-mage/00-main-cover.webp", "label": "Main Cover" },
+    { "src": "assets/artwork/chant-or-die-mage/01-main-cast.webp", "label": "Main Cast" },
+    { "src": "assets/artwork/chant-or-die-mage/02-adult-female.webp", "label": "Adult Female Cast" },
+    { "src": "assets/artwork/chant-or-die-mage/03-demo-incantation.webp", "label": "Demo Incantation" }
+  ],
+  "wrong-door-sorry": [
+    { "src": "assets/artwork/wrong-door-sorry/00-main-cover.webp", "label": "Main Cover" },
+    { "src": "assets/artwork/wrong-door-sorry/01-main-cast-sheet.webp", "label": "Main Cast" },
+    { "src": "assets/artwork/wrong-door-sorry/02-adult-female-sheet.webp", "label": "Adult Female Cast" },
+    { "src": "assets/artwork/wrong-door-sorry/03-family-rival-helper-sheet.webp", "label": "Family, Rival & Helper" },
+    { "src": "assets/artwork/wrong-door-sorry/04-environment-sheet.webp", "label": "Environment" }
   ]
 };
+
 
 function setNav(name){
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===name));
