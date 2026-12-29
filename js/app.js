@@ -302,6 +302,20 @@ const SERIES = {
       { n: 4, from: 91, to: 122, name: 'Season 4 \u2014 The Sun-Citadel and the First Door' },
     ],
   },
+  'the-train-that-never-stops': {
+    id: 'the-train-that-never-stops', theme: 'rail', title: 'THE TRAIN THAT NEVER STOPS', subtitle: 'Punch My Ticket to Heaven',
+    tagline: '\u201cSorry. I punched it wrong.\u201d',
+    synopsis: "Humanity lives on a thousand-car train crossing an endless void, where the front cars are palaces, the back cars are slums, tickets are paid for in memories, and once a year the last car is uncoupled and dropped into the dark with everyone inside. Juno Vale, a Lv.1 ticket-puncher from the last car, discovers that the way he punches a ticket rewrites the passenger's destination \\u2014 he can send the poor to paradise and an army to prison, but every change costs him one of his own memories, and he can never punch his own ticket.",
+    cover: 'assets/covers/the-train-that-never-stops.webp', total: 110, titles: () => TRAIN_TITLES, heights: () => ({}),
+    progressKey: 'train-progress', lastKey: 'train-last-episode', resumeKey: 'train-resume',
+    badges: ["Memory Tickets", "Destination Punch", "Thousand Cars", "Dropping Day", "Class War", "Found Family"],
+    seasons: [
+      { n: 1, from: 1, to: 27, name: 'Season 1 \u2014 The Wrong Punch' },
+      { n: 2, from: 28, to: 55, name: 'Season 2 \u2014 Up the Line' },
+      { n: 3, from: 56, to: 83, name: 'Season 3 \u2014 The Memory Market' },
+      { n: 4, from: 84, to: 110, name: 'Season 4 \u2014 Your Seat' },
+    ],
+  },
 };
 
 let currentSeries = null;
@@ -699,7 +713,13 @@ const ARTWORK = {
     { "src": "assets/artwork/wrong-door-sorry/02-adult-female-sheet.webp", "label": "Adult Female Cast" },
     { "src": "assets/artwork/wrong-door-sorry/03-family-rival-helper-sheet.webp", "label": "Family, Rival & Helper" },
     { "src": "assets/artwork/wrong-door-sorry/04-environment-sheet.webp", "label": "Environment" }
-  ]
+  ],
+  "the-train-that-never-stops": [
+    { "src": "assets/artwork/the-train-that-never-stops/00-main-cover-train.webp", "label": "Main Cover" },
+    { "src": "assets/artwork/the-train-that-never-stops/01-main-cast-train.webp", "label": "Main Cast" },
+    { "src": "assets/artwork/the-train-that-never-stops/02-adult-female-train-v2-distinct.webp", "label": "Adult Female Cast" },
+    { "src": "assets/artwork/the-train-that-never-stops/03-demo-page-wrong-punch.webp", "label": "Demo Page" }
+  ],
 };
 
 

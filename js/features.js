@@ -14,7 +14,8 @@
     'golden-flash': { genres: ['Military', 'System', 'War'], status: 'Completed', updated: '2026-12-25' },
     'throw-the-spell-straight': { genres: ['Fantasy', 'Comedy', 'War'], status: 'Completed', updated: '2026-12-28' },
     'please-fight-me-fairly-god': { genres: ['System', 'Comedy', 'Action'], status: 'Completed', updated: '2026-12-28' },
-    'the-sky-is-an-ocean': { genres: ['Fantasy', 'Adventure', 'Comedy'], status: 'Completed', updated: '2026-12-28' }
+    'the-sky-is-an-ocean': { genres: ['Fantasy', 'Adventure', 'Comedy'], status: 'Completed', updated: '2026-12-28' },
+    'the-train-that-never-stops': { genres: ["Dark Fantasy", "Adventure", "Found Family"], status: 'Completed', updated: '2026-12-29' }
   };
   var FAV_KEY = 'shadowscroll-favorites';
   function meta(s) { return META[s.id] || { genres: ['Fantasy'], status: 'Completed', updated: '2026-12-28' }; }
