@@ -10,7 +10,6 @@ A dark manhwa library by **Md Hridoy Nur**: a clean library, an artwork
 gallery grouped by story, a vertical-scroll reader, and continue-reading
 that resumes exactly where you stopped — per series, down to the page.
 
-
 <table>
   <tr>
     <td align="center" width="25%"><img src="assets/covers/arcane-ascension.webp" height="480"></td>
@@ -38,7 +37,6 @@ that resumes exactly where you stopped — per series, down to the page.
   </tr>
 </table>
 
-
 ## How this repo is organised
 
 Code lives in this repo; page images are uploaded into the folders the code
@@ -54,35 +52,12 @@ assets/logo/                SHADOWSCROLL icon, lockup, favicons   (uploaded)
 assets/covers/              one main cover per series              (uploaded)
 assets/artwork/<slug>/      character/world art sheets per series  (uploaded)
 series/<slug>/season-XX/episode-YY/00.webp … 15.webp   page images (uploaded)
-netlify.toml                Netlify publish + cache headers
 UPLOAD-GUIDE.md             step-by-step image upload guide (Banglish)
 ```
 
 Image path pattern (case-sensitive):
 `series/<slug>/season-XX/episode-YY/ZZ.webp` — `00.webp` is the episode
 cover, `01.webp`–`15.webp` are the pages.
-
-## Run locally
-
-No build step. Serve the folder with any static server:
-
-```bash
-python3 -m http.server 8000
-# open http://localhost:8000
-```
-
-(Opening `index.html` directly also works, but a local server matches
-production paths exactly.)
-
-## Deploy on Netlify (from GitHub)
-
-1. Push this repo to GitHub and upload the image folders
-   (`UPLOAD-GUIDE.md`).
-2. Netlify → **Add new site → Import an existing project → GitHub** →
-   pick this repo.
-3. Build command: *(leave empty)* · Publish directory: `.`
-   (`netlify.toml` already sets this.)
-4. Deploy. Every later push to the main branch redeploys automatically.
 
 ## Reading progress
 
